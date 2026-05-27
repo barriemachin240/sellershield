@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SellerShield — Subscription transparency for online sellers</title>
+<meta name="description" content="SellerShield helps Etsy and Shopify sellers compare creator tools, identify subscription risks, calculate real costs, and understand consumer-rights options.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#dc2626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SellerShield">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'EB Garamond',Georgia,serif;background:#faf9f6;color:#1a1a1a;min-height:100vh}
+a{color:inherit;text-decoration:none}
+input,select,textarea,button{font-family:'Inter','Helvetica Neue',sans-serif}
+
+/* MASTHEAD */
+.topbar{background:#faf9f6;border-bottom:2px solid #1a1a1a;padding:0 2rem;position:sticky;top:0;z-index:100}
+.masthead-top{display:flex;align-items:center;justify-content:space-between;padding:12px 0 8px}
+.masthead-logo{font-size:28px;font-weight:400;letter-spacing:-0.5px;color:#1a1a1a;line-height:1}
+.masthead-logo span{color:#dc2626}
+.masthead-meta{font-family:'Inter',sans-serif;font-size:11px;color:#888;text-align:right;line-height:1.5}
+.masthead-tagline{font-family:'Inter',sans-serif;font-size:11px;color:#555;text-align:center;text-transform:uppercase;letter-spacing:0.12em;padding:6px 0;border-top:0.5px solid #ccc;border-bottom:0.5px solid #ccc;margin-bottom:0}
+.topbar-nav{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.topbar-nav::-webkit-scrollbar{display:none}
+.topbar-nav button{padding:8px 14px;font-size:12px;font-family:'Inter',sans-serif;border:none;background:none;cursor:pointer;color:#666;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;text-transform:uppercase;letter-spacing:0.06em}
+.topbar-nav button:hover{color:#1a1a1a}
+.topbar-nav button.active{color:#dc2626;border-bottom-color:#dc2626;font-weight:500}
+
+/* ALERT BANNER */
+.alert-banner{background:#dc2626;color:#fff;padding:8px 2rem;font-family:'Inter',sans-serif;font-size:12px;display:flex;align-items:center;gap:8px}
+.alert-banner strong{font-weight:500}
+
+/* HERO / FRONT PAGE */
+.hero{padding:2rem 2rem 1.5rem;border-bottom:1px solid #d4d0c8}
+.hero-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 280px;gap:2rem;align-items:start}
+.hero-left h1{font-size:36px;font-weight:400;line-height:1.2;margin-bottom:8px;color:#1a1a1a}
+.hero-left h1 em{font-style:italic;color:#dc2626}
+.hero-left p{font-size:16px;color:#555;line-height:1.6;font-family:'Inter',sans-serif;max-width:500px}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.hero-stat{border:1px solid #d4d0c8;padding:10px 12px;background:#fff}
+.hero-stat-num{font-size:24px;font-weight:400;color:#dc2626}
+.hero-stat-label{font-family:'Inter',sans-serif;font-size:11px;color:#888;text-transform:uppercase;letter-spacing:0.06em;margin-top:2px}
+
+/* CONTAINER */
+.container{max-width:960px;margin:0 auto;padding:1.5rem 2rem}
+
+/* SECTION HEADERS */
+.section-head{border-bottom:1px solid #1a1a1a;padding-bottom:6px;margin-bottom:1.25rem;display:flex;align-items:baseline;justify-content:space-between}
+.section-head h2{font-size:11px;font-family:'Inter',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#1a1a1a}
+.section-head span{font-size:11px;font-family:'Inter',sans-serif;color:#888}
+
+/* CONTROLS */
+.controls{display:flex;gap:8px;margin-bottom:1.25rem;flex-wrap:wrap}
+.controls input{flex:1;min-width:180px;padding:8px 12px;border:1px solid #ccc;font-size:13px;font-family:'Inter',sans-serif;background:#fff;color:#1a1a1a;outline:none}
+.controls input:focus{border-color:#1a1a1a}
+.controls select{padding:8px 12px;border:1px solid #ccc;font-size:13px;font-family:'Inter',sans-serif;background:#fff;color:#1a1a1a;outline:none}
+
+/* SERVICE GRID */
+.service-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:#d4d0c8;border:1px solid #d4d0c8;margin-bottom:2rem}
+.service-card{background:#fff;padding:1rem;cursor:pointer;transition:background 0.1s}
+.service-card:hover{background:#fef9f9}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.card-name{font-size:16px;font-weight:400;color:#1a1a1a}
+.card-domain{font-size:11px;font-family:'Inter',sans-serif;color:#888;margin-top:1px}
+.risk-badge{font-size:10px;font-family:'Inter',sans-serif;font-weight:600;padding:2px 8px;text-transform:uppercase;letter-spacing:0.06em;white-space:nowrap}
+.risk-badge.high{background:#dc2626;color:#fff}
+.risk-badge.caution{background:#1a1a1a;color:#fff}
+.risk-badge.borderline{background:#e8e6e0;color:#555}
+.card-summary{font-size:13px;font-family:'Inter',sans-serif;color:#555;line-height:1.5;margin-top:6px}
+.trap-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
+.trap-tag{font-size:10px;font-family:'Inter',sans-serif;padding:1px 7px;border:1px solid #d4d0c8;color:#666}
+.platform-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.platform-tag{font-size:10px;font-family:'Inter',sans-serif;padding:1px 7px;background:#e8f4e8;color:#2d6a2d}
+.card-stars{font-family:'Inter',sans-serif;font-size:11px;color:#888;margin-top:5px}
+.responded-tag{font-family:'Inter',sans-serif;font-size:10px;color:#2563eb;margin-top:4px}
+
+/* SECTION CARDS */
+.section-card{background:#fff;border:1px solid #d4d0c8;padding:1.5rem;margin-bottom:1rem}
+.section-title{font-size:20px;font-weight:400;margin-bottom:4px;color:#1a1a1a}
+.section-sub{font-size:13px;font-family:'Inter',sans-serif;color:#888;margin-bottom:1.25rem;line-height:1.5}
+.pro-label{font-size:10px;font-family:'Inter',sans-serif;padding:2px 8px;background:#1a1a1a;color:#fff;font-weight:500;margin-left:8px;vertical-align:middle;text-transform:uppercase;letter-spacing:0.06em}
+
+/* BUTTONS */
+.btn-primary{padding:9px 18px;background:#dc2626;color:#fff;border:none;font-size:13px;cursor:pointer;font-weight:500;font-family:'Inter',sans-serif;white-space:nowrap;letter-spacing:0.02em}
+.btn-primary:hover{background:#b91c1c}
+.btn-primary:disabled{opacity:0.6;cursor:not-allowed}
+.btn-outline{padding:9px 16px;background:#fff;color:#1a1a1a;border:1px solid #1a1a1a;font-size:13px;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-outline:hover{background:#f5f4f0}
+
+/* AI RESULT */
+.ai-row{display:flex;gap:8px}
+.ai-row input{flex:1;padding:9px 12px;border:1px solid #ccc;font-size:13px;font-family:'Inter',sans-serif;background:#fff;color:#1a1a1a;outline:none}
+.ai-row input:focus{border-color:#1a1a1a}
+.ai-result{margin-top:1.25rem;padding:1.25rem;background:#faf9f6;border:1px solid #d4d0c8;font-family:'Inter',sans-serif;font-size:13px;line-height:1.7}
+.verdict{font-size:16px;font-weight:500;margin-bottom:8px;font-family:'Inter',sans-serif}
+.verdict.danger{color:#dc2626}
+.verdict.warning{color:#92400e}
+.verdict.success{color:#166534}
+.verdict.info{color:#1e40af}
+.ai-result ul{margin:6px 0 6px 18px}
+.ai-result li{margin-bottom:3px;color:#444}
+.flag-label{font-size:11px;font-weight:600;margin-bottom:4px;margin-top:10px;text-transform:uppercase;letter-spacing:0.06em}
+.flag-label.red{color:#dc2626}
+.flag-label.green{color:#166534}
+.recommendation{margin-top:12px;padding-top:12px;border-top:1px solid #d4d0c8;font-weight:500;font-size:13px}
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid #d4d0c8;border-top-color:#dc2626;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* FORMS */
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:11px;font-family:'Inter',sans-serif;color:#555;margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:9px 12px;border:1px solid #ccc;font-size:13px;font-family:'Inter',sans-serif;background:#fff;color:#1a1a1a;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:#1a1a1a}
+.form-group textarea{min-height:90px;resize:vertical}
+.success-msg{margin-top:1rem;padding:10px 14px;background:#f0fdf4;font-family:'Inter',sans-serif;font-size:13px;color:#166534;border-left:3px solid #166534}
+.error-msg{margin-top:1rem;padding:10px 14px;background:#fef2f2;font-family:'Inter',sans-serif;font-size:13px;color:#dc2626;border-left:3px solid #dc2626}
+
+/* STAR RATINGS */
+.star-rating{display:flex;gap:4px;margin-bottom:6px}
+.star-rating span{font-size:22px;cursor:pointer;color:#d1d5db}
+.star-rating span.active{color:#dc2626}
+.rating-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.rating-label{font-size:12px;font-family:'Inter',sans-serif;color:#555;width:180px;flex-shrink:0}
+.rating-bar{flex:1;height:6px;background:#e8e6e0;overflow:hidden}
+.rating-bar-fill{height:100%;background:#dc2626}
+
+/* COMPARE TABLE */
+.compare-table{width:100%;border-collapse:collapse;font-size:12px;font-family:'Inter',sans-serif;margin-bottom:1rem}
+.compare-table th{background:#1a1a1a;color:#fff;padding:8px 12px;text-align:left;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:0.06em}
+.compare-table td{padding:9px 12px;border-bottom:1px solid #e8e6e0;vertical-align:top}
+.compare-table tr:hover td{background:#faf9f6}
+.compare-table .name-cell{font-weight:500;color:#1a1a1a;font-size:13px}
+.free-val{color:#166534;font-weight:500}
+.paid-val{color:#dc2626}
+.paywall-cell{background:#fffbeb}
+.table-wrap{overflow-x:auto;border:1px solid #d4d0c8;margin-bottom:1.5rem}
+
+/* VIDEO CARDS */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:#d4d0c8;border:1px solid #d4d0c8;margin-bottom:1rem}
+.video-card{background:#fff;padding:1rem}
+.video-card h3{font-size:15px;font-weight:400;margin-bottom:2px}
+.video-card .domain{font-size:11px;font-family:'Inter',sans-serif;color:#888;margin-bottom:10px}
+.video-stat{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f0ede6;font-size:12px;font-family:'Inter',sans-serif}
+.video-stat .label{color:#666}
+.video-stat .val{font-weight:500}
+.video-stat .val.red{color:#dc2626}
+.video-stat .val.green{color:#166534}
+.video-stat .val.amber{color:#92400e}
+.verdict-pill{display:inline-block;font-size:10px;font-family:'Inter',sans-serif;padding:2px 8px;margin-top:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.verdict-pill.avoid{background:#dc2626;color:#fff}
+.verdict-pill.caution{background:#1a1a1a;color:#fff}
+.verdict-pill.ok{background:#166534;color:#fff}
+
+/* CONSUMER RIGHTS */
+.rights-tabs{display:flex;gap:4px;margin-bottom:1.5rem;flex-wrap:wrap}
+.rtab{padding:7px 16px;font-size:11px;font-family:'Inter',sans-serif;cursor:pointer;border:1px solid #ccc;background:#fff;color:#666;text-transform:uppercase;letter-spacing:0.06em;font-weight:500}
+.rtab:hover{background:#f5f4f0}
+.rtab.active{background:#dc2626;color:#fff;border-color:#dc2626}
+.rights-section{display:none}
+.rights-section.active{display:block}
+.rights-card{background:#fff;border:1px solid #d4d0c8;padding:1.25rem;margin-bottom:1rem}
+.rights-card h3{font-size:16px;font-weight:400;margin-bottom:6px}
+.rights-card p{font-size:13px;font-family:'Inter',sans-serif;color:#444;line-height:1.7;margin-bottom:8px}
+.rights-card ul{margin:6px 0 8px 18px}
+.rights-card ul li{font-size:13px;font-family:'Inter',sans-serif;color:#444;line-height:1.6;margin-bottom:4px}
+.rights-card .law-badge{font-size:10px;font-family:'Inter',sans-serif;padding:2px 8px;background:#1a1a1a;color:#fff;font-weight:600;margin-bottom:8px;display:inline-block;text-transform:uppercase;letter-spacing:0.06em}
+.template-box{background:#faf9f6;border:1px solid #d4d0c8;border-left:3px solid #1a1a1a;padding:1rem;font-size:12px;font-family:'Courier New',monospace;color:#333;line-height:1.7;margin-top:8px;white-space:pre-wrap;position:relative}
+.copy-btn{position:absolute;top:8px;right:8px;padding:3px 10px;font-size:11px;background:#fff;border:1px solid #ccc;cursor:pointer;font-family:'Inter',sans-serif;color:#555}
+.copy-btn:hover{background:#f5f4f0}
+.regulator-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-family:'Inter',sans-serif;color:#dc2626;font-weight:500;padding:6px 12px;border:1px solid #dc2626;background:#fff;margin-top:6px}
+.regulator-link:hover{background:#fef2f2}
+.highlight-box{background:#fffbeb;border-left:3px solid #d97706;padding:10px 14px;font-size:12px;font-family:'Inter',sans-serif;color:#92400e;line-height:1.6;margin-bottom:1rem}
+
+/* CALCULATOR */
+.cpill{padding:5px 12px;font-size:12px;font-family:'Inter',sans-serif;border:1px solid #ccc;cursor:pointer;background:#fff;color:#666}
+.cpill.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.ccost-card{background:#fff;padding:1rem;border-bottom:1px solid #e8e6e0}
+.ccost-card.trap{border-left:3px solid #dc2626}
+.ccost-card.caution{border-left:3px solid #92400e}
+.ccost-card.safe{border-left:3px solid #166534}
+
+/* SCANNER */
+.sc-flag{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid #e8e6e0;background:#fff;margin-bottom:5px;cursor:pointer}
+.sc-flag:hover{background:#faf9f6}
+
+/* COMPLAINT INDEX */
+.ci-complaint{background:#fff;border:1px solid #d4d0c8;padding:1.1rem;margin-bottom:1px}
+.ci-complaint.high{border-left:3px solid #dc2626}
+.ci-complaint.med{border-left:3px solid #92400e}
+.ci-complaint.low{border-left:3px solid #888}
+
+/* TRAP ALERTS */
+.ta-alert{padding:1.1rem 1.25rem;margin-bottom:8px;border-left:4px solid}
+.ta-alert.danger{background:#fef2f2;border-color:#dc2626}
+.ta-alert.warning{background:#fffbeb;border-color:#d97706}
+.ta-alert.info{background:#eff6ff;border-color:#2563eb}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#d4d0c8;border:1px solid #d4d0c8;margin-bottom:1.5rem}
+.pricing-card{background:#fff;padding:1.5rem}
+.pricing-card.featured{background:#1a1a1a}
+.pricing-card.featured *{color:#fff !important}
+.popular-badge{display:inline-block;font-size:10px;font-family:'Inter',sans-serif;padding:2px 8px;background:#dc2626;color:#fff;margin-bottom:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em}
+.pricing-tier{font-size:11px;font-family:'Inter',sans-serif;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px}
+.pricing-price{font-size:32px;font-weight:400;color:#1a1a1a;margin-bottom:4px}
+.pricing-price span{font-size:14px;font-family:'Inter',sans-serif;color:#888}
+.pricing-desc{font-size:13px;font-family:'Inter',sans-serif;color:#666;margin-bottom:1.25rem;line-height:1.5}
+.pricing-features{list-style:none;margin-bottom:1.5rem}
+.pricing-features li{font-size:13px;font-family:'Inter',sans-serif;padding:4px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.4;border-bottom:1px solid #f0ede6}
+.pricing-features li:last-child{border-bottom:none}
+.pricing-features li .check{color:#166534;flex-shrink:0}
+.pricing-features li .cross{color:#ccc;flex-shrink:0}
+.pricing-features li.muted{color:#aaa}
+.pricing-note{border:1px solid #d4d0c8;background:#faf9f6;padding:1rem 1.25rem;font-size:13px;font-family:'Inter',sans-serif;color:#555;line-height:1.6;margin-bottom:1rem}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border:1px solid #1a1a1a;padding:2rem;max-width:560px;width:100%;position:relative;margin:auto}
+.modal-close{position:absolute;top:14px;right:14px;background:none;border:none;cursor:pointer;color:#888;font-size:24px;line-height:1;font-family:serif}
+.modal-section{margin-top:1.1rem;padding-top:1.1rem;border-top:1px solid #e8e6e0}
+.modal-section h4{font-size:10px;font-family:'Inter',sans-serif;color:#888;margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+.review{background:#faf9f6;border-left:2px solid #d4d0c8;padding:0.75rem;margin-bottom:8px;font-size:13px;font-family:'Inter',sans-serif;line-height:1.5;color:#333}
+.company-response{background:#eff6ff;border-left:3px solid #2563eb;padding:0.75rem;margin-bottom:6px;font-size:13px;font-family:'Inter',sans-serif;line-height:1.5;color:#1e40af}
+.company-disclaimer{font-size:11px;font-family:'Inter',sans-serif;color:#aaa;margin-top:4px}
+.paywall-info{background:#fffbeb;border-left:3px solid #d97706;padding:0.75rem;font-size:12px;font-family:'Inter',sans-serif;color:#92400e;margin-top:8px}
+.company-prompt{margin-top:1rem;padding:1rem;background:#faf9f6;border:1px solid #e8e6e0}
+.company-prompt .cp-title{font-size:10px;font-family:'Inter',sans-serif;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
+.company-prompt p{font-size:13px;font-family:'Inter',sans-serif;color:#555;line-height:1.6;margin-bottom:8px}
+
+footer{text-align:center;padding:2rem;font-size:11px;font-family:'Inter',sans-serif;color:#aaa;border-top:2px solid #1a1a1a;margin-top:3rem;text-transform:uppercase;letter-spacing:0.08em}
+footer a{color:#dc2626}
+
+@media(max-width:640px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(4,1fr)}
+  .topbar-nav button{font-size:11px;padding:6px 10px}
+  .masthead-logo{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="masthead-top">
+    <div class="masthead-logo">Seller<span>Shield</span></div>
+    <div class="masthead-meta">Consumer watchdog for online sellers<br>Est. 2026 &mdash; Hobart, Tasmania</div>
+  </div>
+  <div class="masthead-tagline">Independent &bull; Community-powered &bull; Free to use &bull; No advertising</div>
+  <div class="topbar-nav">
+    <button onclick="switchTab('about')">Directory</button>
+    <button class="active" onclick="switchTab('about')">About</button>
+    <button onclick="switchTab('reviews')">Seller reviews</button>
+    <button onclick="switchTab('compare')">Compare costs</button>
+    <button onclick="switchTab('video')">Video tools</button>
+    <button onclick="switchTab('rights')">Your rights</button>
+    <button onclick="switchTab('calculator')">Cost calculator</button>
+    <button onclick="switchTab('scanner')">Red-flag scanner</button>
+    <button onclick="switchTab('complaints')">Complaint index</button>
+    <button onclick="switchTab('alerts')">Trap alerts</button>
+    <button onclick="switchTab('terms')">T&amp;C decoder</button>
+    <button onclick="switchTab('checker')">AI checker</button>
+    <button onclick="switchTab('report')">Report a service</button>
+    <button onclick="switchTab('methodology')">Methodology</button>
+    <button onclick="switchTab('pricing')">Pricing</button>
+  </div>
+</div>
+
+<div id="install-banner" style="display:none;background:#1a1a1a;color:#fff;padding:8px 2rem;font-family:Inter,sans-serif;font-size:12px;align-items:center;justify-content:space-between;gap:12px">
+  <span>📱 Add SellerShield to your home screen for quick access</span>
+  <div style="display:flex;gap:8px">
+    <button onclick="installApp()" style="padding:4px 12px;background:#dc2626;color:#fff;border:none;font-size:11px;cursor:pointer;font-family:inherit;font-weight:500">Install app</button>
+    <button onclick="document.getElementById('install-banner').style.display='none'" style="padding:4px 10px;background:none;color:#aaa;border:1px solid #555;font-size:11px;cursor:pointer;font-family:inherit">Dismiss</button>
+  </div>
+</div>
+<div class="alert-banner">
+  <strong>Active alert:</strong> Finestro / Kidden / Brainbloom token trap — 40+ new reports. Do not sign up to any Applyft/GSMT product.
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <h1>Don't get <em>caught out</em> by opaque subscriptions</h1>
+      <p>SellerShield helps Etsy and Shopify sellers identify predatory subscription traps, compare real costs, and know their consumer rights — before handing over a card.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">7</div><div class="hero-stat-label">Avoid services</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Be careful services</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" id="h-reports">0</div><div class="hero-stat-label">Seller reports</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Jurisdictions</div></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="container">
+
+<!-- DIRECTORY -->
+<div id="tab-directory">
+  <div class="controls">
+    <input type="text" id="search" placeholder="Search services, concerns, domains..." oninput="renderCards()">
+    <select id="filter-risk" onchange="renderCards()">
+      <option value="">All risk levels</option>
+      <option value="Avoid">High Be careful</option>
+      <option value="Be careful">Be careful</option>
+      <option value="Worth checking">Worth checking</option>
+    </select>
+    <select id="filter-platform" onchange="renderCards()">
+      <option value="">All platforms</option>
+      <option value="Etsy">Etsy</option>
+      <option value="Shopify">Shopify</option>
+      <option value="General">General</option>
+    </select>
+  </div>
+  <div class="service-grid" id="service-grid"></div>
+</div>
+
+<!-- COMPARE -->
+<div id="tab-compare" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem">
+    <div class="section-title">Subscription cost comparison</div>
+    <div class="section-sub">Real costs, paywalls, and what you actually get — details that can be hard to compare before purchase.</div>
+  </div>
+  <div class="table-wrap" style="margin-bottom:1.5rem">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>Risk</th>
+          <th>Free tier</th>
+          <th>First paid tier</th>
+          <th>When paywall hits</th>
+          <th>Cancel easily?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="name-cell">Finestro</td><td><span class="risk-badge high">High Be careful</span></td><td>Limited tokens</td><td class="paid-val">~£15/mo</td><td class="paywall-cell">After ~5 actions</td><td class="paid-val">Reported email-only cancellation</td></tr>
+        <tr><td class="name-cell">Aluro</td><td><span class="risk-badge high">High Be careful</span></td><td>3 credits</td><td class="paid-val">~£19/mo</td><td class="paywall-cell">After first session</td><td class="paid-val">Not clearly shown</td></tr>
+        <tr><td class="name-cell">Domestika</td><td><span class="risk-badge high">High Be careful</span></td><td>1 free course</td><td class="paid-val">£8–15/mo</td><td class="paywall-cell">After free course ends</td><td class="paid-val">Reported difficult</td></tr>
+        <tr><td class="name-cell">Kidden</td><td><span class="risk-badge high">High Be careful</span></td><td>5 tokens</td><td class="paid-val">~£17/mo</td><td class="paywall-cell">Within 2–3 uses</td><td class="paid-val">Not clearly shown</td></tr>
+        <tr><td class="name-cell">DeepVid</td><td><span class="risk-badge high">High Be careful</span></td><td>~3 video credits</td><td class="paid-val">~£12/mo</td><td class="paywall-cell">After 1–2 videos</td><td class="paid-val">Reported difficult</td></tr>
+        <tr><td class="name-cell">Sale Samurai</td><td><span class="risk-badge high">High Be careful</span></td><td>Very limited</td><td class="paid-val">£9/mo</td><td class="paywall-cell">Immediately on free</td><td class="paid-val">Reported support-only</td></tr>
+        <tr><td class="name-cell">Marmalead</td><td><span class="risk-badge caution">Be careful</span></td><td>Very limited data</td><td class="paid-val">£19/mo</td><td class="paywall-cell">After any real search</td><td>Yes</td></tr>
+        <tr><td class="name-cell">Placeit</td><td><span class="risk-badge caution">Be careful</span></td><td>Watermarked only</td><td class="paid-val">£10/mo</td><td class="paywall-cell">Immediately</td><td class="paid-val">Reported difficult</td></tr>
+        <tr><td class="name-cell">Wondershare</td><td><span class="risk-badge caution">Be careful</span></td><td>Watermarked exports</td><td class="paid-val">£7–50/mo</td><td class="paywall-cell">On export</td><td class="paid-val">Confusing process</td></tr>
+        <tr><td class="name-cell">Koala Rank</td><td><span class="risk-badge caution">Be careful</span></td><td>10 tokens/month</td><td class="paid-val">£9/mo</td><td class="paywall-cell">After ~3 searches</td><td>Yes</td></tr>
+        <tr><td class="name-cell">AppSumo</td><td><span class="risk-badge caution">Be careful</span></td><td>Free browsing</td><td class="paid-val">Varies</td><td class="paywall-cell">On purchase</td><td>Yes but deals expire</td></tr>
+        <tr><td class="name-cell">Merch Informer</td><td><span class="risk-badge borderline">Worth checking</span></td><td>No free tier</td><td class="paid-val">£9/mo</td><td class="paywall-cell">Immediately</td><td class="free-val">Yes — straightforward</td></tr>
+        <tr><td class="name-cell">Helium 10</td><td><span class="risk-badge borderline">Worth checking</span></td><td>Limited free</td><td class="paid-val">£29/mo</td><td class="paywall-cell">After 20 searches</td><td class="free-val">Yes</td></tr>
+        <tr><td class="name-cell">EcomHunt</td><td><span class="risk-badge borderline">Worth checking</span></td><td>Delayed data only</td><td class="paid-val">£20/mo</td><td class="paywall-cell">For real-time data</td><td class="free-val">Yes but watch renewal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="font-size:12px;color:#aaa;margin-bottom:1.5rem">Prices approximate and subject to change. Treat ratings as caution indicators, not legal findings. Based on community reports and public pricing/terms pages where available. Last reviewed May 2026.</div>
+</div>
+
+<!-- VIDEO TOOLS -->
+<div id="tab-video" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem;margin-bottom:1rem">
+    <div class="section-title">Video from still images — real comparison</div>
+    <div class="section-sub">Many Etsy sellers want to create product videos from still photos for TikTok, Reels, and Etsy listings. These tools promise to do that — here's what they actually deliver and what it costs.</div>
+  </div>
+  <div class="video-grid">
+    <div class="video-card high-risk">
+      <h3>DeepVid</h3>
+      <div class="domain">deepvid.io</div>
+      <div class="video-stat"><span class="label">Free videos from stills</span><span class="val red">~2–3 total</span></div>
+      <div class="video-stat"><span class="label">Quality</span><span class="val amber">Moderate</span></div>
+      <div class="video-stat"><span class="label">Cost per video after free</span><span class="val red">~£3–5 each</span></div>
+      <div class="video-stat"><span class="label">Paid plan</span><span class="val red">£12–30/mo</span></div>
+      <div class="video-stat"><span class="label">Credits expire?</span><span class="val red">Yes — monthly</span></div>
+      <div class="video-stat"><span class="label">Cancel easily?</span><span class="val red">Not clearly shown</span></div>
+      <div class="video-stat"><span class="label">Etsy-sized output?</span><span class="val amber">Sometimes</span></div>
+      <span class="verdict-pill avoid">High caution — token limits</span>
+    </div>
+    <div class="video-card high-risk">
+      <h3>Kidden</h3>
+      <div class="domain">kidden.com</div>
+      <div class="video-stat"><span class="label">Free videos from stills</span><span class="val red">3–5 tokens total</span></div>
+      <div class="video-stat"><span class="label">Quality</span><span class="val amber">Low–moderate</span></div>
+      <div class="video-stat"><span class="label">Cost per video after free</span><span class="val red">~£2–4 each</span></div>
+      <div class="video-stat"><span class="label">Paid plan</span><span class="val red">£17/mo</span></div>
+      <div class="video-stat"><span class="label">Credits expire?</span><span class="val red">Yes</span></div>
+      <div class="video-stat"><span class="label">Cancel easily?</span><span class="val red">Not clearly shown</span></div>
+      <div class="video-stat"><span class="label">Same company as</span><span class="val red">Finestro</span></div>
+      <span class="verdict-pill avoid">High caution — similar token model</span>
+    </div>
+    <div class="video-card caution">
+      <h3>Wondershare Filmora</h3>
+      <div class="domain">wondershare.com</div>
+      <div class="video-stat"><span class="label">Free videos from stills</span><span class="val amber">Unlimited (watermarked)</span></div>
+      <div class="video-stat"><span class="label">Quality</span><span class="val green">Good</span></div>
+      <div class="video-stat"><span class="label">Cost to remove watermark</span><span class="val amber">£7–50/mo</span></div>
+      <div class="video-stat"><span class="label">AI animation features</span><span class="val amber">Yes — token-based</span></div>
+      <div class="video-stat"><span class="label">Credits expire?</span><span class="val amber">AI credits yes</span></div>
+      <div class="video-stat"><span class="label">Cancel easily?</span><span class="val amber">Confusing</span></div>
+      <div class="video-stat"><span class="label">Best for</span><span class="val">Manual slideshow video</span></div>
+      <span class="verdict-pill caution">Be careful — watch auto-renewal</span>
+    </div>
+    <div class="video-card ok">
+      <h3>Canva</h3>
+      <div class="domain">canva.com</div>
+      <div class="video-stat"><span class="label">Free videos from stills</span><span class="val green">Generous free tier</span></div>
+      <div class="video-stat"><span class="label">Quality</span><span class="val green">Good</span></div>
+      <div class="video-stat"><span class="label">AI animation</span><span class="val green">Yes — included free</span></div>
+      <div class="video-stat"><span class="label">Paid plan</span><span class="val green">£10/mo (optional)</span></div>
+      <div class="video-stat"><span class="label">Credits expire?</span><span class="val green">Not clearly shown</span></div>
+      <div class="video-stat"><span class="label">Cancel easily?</span><span class="val green">Yes — instant</span></div>
+      <div class="video-stat"><span class="label">Etsy-sized output?</span><span class="val green">Yes</span></div>
+      <span class="verdict-pill ok">Recommended — fair and transparent</span>
+    </div>
+    <div class="video-card ok">
+      <h3>CapCut</h3>
+      <div class="domain">capcut.com</div>
+      <div class="video-stat"><span class="label">Free videos from stills</span><span class="val green">Unlimited</span></div>
+      <div class="video-stat"><span class="label">Quality</span><span class="val green">Very good</span></div>
+      <div class="video-stat"><span class="label">AI animation</span><span class="val green">Yes — free</span></div>
+      <div class="video-stat"><span class="label">Paid plan</span><span class="val green">£6/mo (optional)</span></div>
+      <div class="video-stat"><span class="label">Credits expire?</span><span class="val green">Not clearly shown</span></div>
+      <div class="video-stat"><span class="label">Cancel easily?</span><span class="val green">Yes</span></div>
+      <div class="video-stat"><span class="label">Best for</span><span class="val">TikTok &amp; Reels</span></div>
+      <span class="verdict-pill ok">Recommended — excellent free tier</span>
+    </div>
+    <div class="video-card ok">
+      <h3>Adobe Express</h3>
+      <div class="domain">adobe.com/express</div>
+      <div class="video-stat"><span class="label">Free videos from stills</span><span class="val green">Good free tier</span></div>
+      <div class="video-stat"><span class="label">Quality</span><span class="val green">Excellent</span></div>
+      <div class="video-stat"><span class="label">AI animation</span><span class="val amber">Limited on free</span></div>
+      <div class="video-stat"><span class="label">Paid plan</span><span class="val amber">£9/mo</span></div>
+      <div class="video-stat"><span class="label">Credits expire?</span><span class="val green">Not clearly shown</span></div>
+      <div class="video-stat"><span class="label">Cancel easily?</span><span class="val green">Yes</span></div>
+      <div class="video-stat"><span class="label">Best for</span><span class="val">Professional output</span></div>
+      <span class="verdict-pill ok">Recommended — transparent pricing</span>
+    </div>
+  </div>
+  <div style="font-size:12px;color:#aaa;margin-bottom:1rem">Comparisons based on community reports and public documentation. May 2026. Know a tool we've missed? <a href="#" onclick="switchTab('report')" style="color:#dc2626">Submit a report.</a></div>
+</div>
+
+<!-- CONSUMER RIGHTS -->
+<div id="tab-rights" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem;margin-bottom:1rem">
+    <div class="section-title">Know your consumer rights</div>
+    <div class="section-sub">These companies rely on sellers not knowing their rights. Here's what the law actually says — and how to use it to get your money back.</div>
+  </div>
+  <div class="highlight-box">
+    &#9888; <strong>Important:</strong> This information is for general guidance only and does not constitute legal advice. Laws change — always verify current regulations with an official source or legal professional.
+  </div>
+  <div class="rights-tabs">
+    <button class="rtab active" onclick="showRights('australia')">&#127462;&#127482; Australia</button>
+    <button class="rtab" onclick="showRights('uk')">&#127468;&#127463; UK &amp; Europe</button>
+    <button class="rtab" onclick="showRights('california')">&#127482;&#127480; California / US</button>
+  </div>
+
+  <!-- AUSTRALIA -->
+  <div class="rights-section active" id="rights-australia">
+    <div class="rights-card">
+      <span class="law-badge">Australian Consumer Law (ACL)</span>
+      <h3>Your automatic protections</h3>
+      <p>Under the Australian Consumer Law, you have strong protections against misleading conduct, unfair contract terms, and unconscionable conduct. These apply to any service sold to Australian consumers regardless of where the company is based.</p>
+      <ul>
+        <li><strong>Misleading representations:</strong> If a company exaggerated what their service could do, this may be a breach of the ACL</li>
+        <li><strong>Unfair contract terms:</strong> Auto-renewal clauses that aren't clearly disclosed may be unenforceable</li>
+        <li><strong>Unsolicited charges:</strong> Charging after a trial without explicit consent is potentially unlawful</li>
+        <li><strong>Right to a refund:</strong> If a service fails to deliver what was promised, you may be entitled to a remedy</li>
+      </ul>
+    </div>
+    <div class="rights-card">
+      <span class="law-badge">How to complain</span>
+      <h3>Step 1 — Contact the company directly</h3>
+      <p>Always try to resolve it directly first. Use the template below. Keep a record of all communications.</p>
+      <div style="position:relative">
+        <div class="template-box" id="tmpl-au">Subject: Refund request under Australian Consumer Law
+
+Dear [Company Name] support team,
+
+I am writing to request a full refund of [amount] charged on [date] for [service name].
+
+I believe I am entitled to this refund under the Australian Consumer Law because:
+- The service was not fit for the purpose it was described
+- [OR: I was not clearly informed of automatic renewal before being charged]
+- [OR: The free trial converted to a paid subscription without my explicit consent]
+
+Please process my refund within 14 days. If I do not hear from you, I will escalate this matter to the ACCC and my bank.
+
+Regards,
+[Your name]</div>
+        <button class="copy-btn" onclick="copyTemplate('tmpl-au')">Copy</button>
+      </div>
+      <h3 style="margin-top:1rem">Step 2 — Escalate if needed</h3>
+      <p>If the company doesn't respond or refuses, contact:</p>
+      <a class="regulator-link" href="https://www.accc.gov.au/consumers/consumer-rights-guarantees/report-a-problem" target="_blank">&#128279; ACCC — Report a problem</a><br><br>
+      <a class="regulator-link" href="https://www.consumer.vic.gov.au/complaints-and-disputes" target="_blank">&#128279; Consumer Affairs Victoria</a><br><br>
+      <p style="margin-top:8px">You can also contact your bank or credit card provider and request a <strong>chargeback</strong> — this is often the fastest route to challenge an unwanted subscription charge.</p>
+    </div>
+  </div>
+
+  <!-- UK & EUROPE -->
+  <div class="rights-section" id="rights-uk">
+    <div class="rights-card">
+      <span class="law-badge">Consumer Rights Act 2015 (UK)</span>
+      <span class="law-badge" style="margin-left:6px">EU Consumer Rights Directive</span>
+      <h3>Your automatic protections</h3>
+      <p>UK and EU consumers have some of the strongest consumer protections in the world. These apply to any service sold to you regardless of where the company is based.</p>
+      <ul>
+        <li><strong>14-day cooling off period (EU/UK):</strong> For digital services, you have 14 days to cancel from the date of purchase with no penalty</li>
+        <li><strong>Fit for purpose:</strong> Services must do what they claim — if they don't, you may be entitled to a remedy</li>
+        <li><strong>Unfair terms:</strong> Auto-renewal clauses that aren't prominently displayed may be unenforceable</li>
+        <li><strong>GDPR rights:</strong> Companies must tell you clearly what they're charging you and when</li>
+        <li><strong>Domestika specifically:</strong> As a Spanish company, EU consumer law applies directly</li>
+      </ul>
+    </div>
+    <div class="rights-card">
+      <span class="law-badge">Domestika — special note</span>
+      <h3>California-registered, Spain-based: double jurisdiction</h3>
+      <p>Domestika operates from Spain, making EU consumer law fully applicable. Their prominent subscription model has attracted significant attention from consumer protection bodies. UK sellers post-Brexit retain equivalent protections under the Consumer Rights Act 2015.</p>
+    </div>
+    <div class="rights-card">
+      <span class="law-badge">Complaint template</span>
+      <h3>Use this to demand a refund</h3>
+      <div style="position:relative">
+        <div class="template-box" id="tmpl-uk">Subject: Refund request — Consumer Rights Act 2015 / EU Consumer Rights Directive
+
+Dear [Company Name],
+
+I am writing to request a full refund of [amount] charged on [date].
+
+Under the Consumer Rights Act 2015 (UK) / EU Consumer Rights Directive, I am entitled to a refund because:
+- [The service was not as described / not fit for purpose]
+- [OR: I was not clearly informed of automatic renewal]
+- [OR: My 14-day cooling off period applies — I am cancelling within this window]
+
+I require a full refund within 14 days. If this is not resolved, I will report this matter to:
+- Trading Standards (UK)
+- My national consumer protection authority
+- My bank for chargeback proceedings
+
+Regards,
+[Your name]</div>
+        <button class="copy-btn" onclick="copyTemplate('tmpl-uk')">Copy</button>
+      </div>
+      <h3 style="margin-top:1rem">Escalate to:</h3>
+      <a class="regulator-link" href="https://www.citizensadvice.org.uk/consumer/get-more-help/report-to-trading-standards/" target="_blank">&#128279; UK Trading Standards</a><br><br>
+      <a class="regulator-link" href="https://ec.europa.eu/consumers/odr" target="_blank">&#128279; EU Online Dispute Resolution</a>
+    </div>
+  </div>
+
+  <!-- CALIFORNIA / US -->
+  <div class="rights-section" id="rights-california">
+    <div class="rights-card">
+      <span class="law-badge">California Automatic Renewal Law (ARL)</span>
+      <span class="law-badge" style="margin-left:6px">FTC Negative Option Rule</span>
+      <h3>California has the strongest auto-renewal laws in the US</h3>
+      <p>The California Automatic Renewal Law is particularly relevant to Domestika and similar services. Under the ARL, companies must:</p>
+      <ul>
+        <li>Clearly disclose auto-renewal terms <strong>before</strong> you subscribe</li>
+        <li>Send a reminder before charging a new period</li>
+        <li>Provide a simple cancellation mechanism — online, not just by phone or email</li>
+        <li>Obtain your explicit consent before charging</li>
+      </ul>
+      <p>Violations can result in the charges being considered <strong>unauthorised</strong> — meaning you have a strong right to a full refund through your bank.</p>
+    </div>
+    <div class="rights-card">
+      <span class="law-badge">FTC Negative Option Rule (2024)</span>
+      <h3>New federal protections — now nationwide</h3>
+      <p>The FTC's updated Negative Option Rule (effective 2024) now applies across all US states. It requires:</p>
+      <ul>
+        <li>Clear disclosure of subscription terms before any charge</li>
+        <li>Simple cancellation — as easy as signing up ("click to cancel")</li>
+        <li>Annual reminders for annual subscriptions</li>
+        <li>No hidden charges or misleading trial terms</li>
+      </ul>
+      <p>This area of consumer law is relevant to token or trial-based subscriptions. Check the current official rule wording before relying on it in a complaint.</p>
+    </div>
+    <div class="rights-card">
+      <span class="law-badge">Complaint template — US</span>
+      <h3>Demand your refund</h3>
+      <div style="position:relative">
+        <div class="template-box" id="tmpl-us">Subject: Refund demand — California ARL / FTC Negative Option Rule violation
+
+Dear [Company Name],
+
+I am writing to demand a full refund of [amount] charged on [date] for [service name].
+
+This charge violates the California Automatic Renewal Law (Business & Professions Code §17600) and/or the FTC's Negative Option Rule because:
+- [Auto-renewal terms were not clearly disclosed before purchase]
+- [OR: Cancellation was not made as simple as sign-up]
+- [OR: I was not sent a reminder before the renewal charge]
+
+Under California law, charges made in violation of the ARL are considered unauthorised. I require a full refund within 10 business days.
+
+If this is not resolved, I will file complaints with:
+- The California Attorney General's office
+- The FTC at reportfraud.ftc.gov
+- My credit card company for chargeback
+
+Regards,
+[Your name]</div>
+        <button class="copy-btn" onclick="copyTemplate('tmpl-us')">Copy</button>
+      </div>
+      <h3 style="margin-top:1rem">Report to:</h3>
+      <a class="regulator-link" href="https://reportfraud.ftc.gov" target="_blank">&#128279; FTC Report Fraud</a><br><br>
+      <a class="regulator-link" href="https://oag.ca.gov/contact/consumer-complaint-against-business-or-company" target="_blank">&#128279; California Attorney General</a><br><br>
+      <a class="regulator-link" href="https://www.consumerfinance.gov/complaint/" target="_blank">&#128279; Consumer Financial Protection Bureau</a>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULATOR -->
+<div id="tab-calculator" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem;margin-bottom:1rem">
+    <div class="section-title">Hidden cost calculator</div>
+    <div class="section-sub">Estimate the real monthly cost after credits, top-ups, renewals and add-ons — not just the headline price.</div>
+  </div>
+
+  <div style="background:var(--color-background-primary);border:1px solid #e8e6e0;border-radius:12px;padding:1.5rem;margin-bottom:1rem">
+
+    <div style="margin-bottom:1.25rem">
+      <div style="font-size:13px;color:#555;font-weight:500;margin-bottom:8px">What do you want to do?</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px" id="task-pills">
+        <button class="cpill active" onclick="setCalcTask('video',this)">Make product videos from photos</button>
+        <button class="cpill" onclick="setCalcTask('listings',this)">Optimise Etsy listings</button>
+        <button class="cpill" onclick="setCalcTask('keywords',this)">Keyword research</button>
+        <button class="cpill" onclick="setCalcTask('mockups',this)">Create mockups</button>
+        <button class="cpill" onclick="setCalcTask('learning',this)">Learn to sell better</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1.5rem">
+      <div style="font-size:13px;color:#555;font-weight:500;margin-bottom:8px">How many <span id="c-qty-label">videos</span> per month?</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <input type="range" id="c-qty" min="1" max="100" value="20" step="1" oninput="calcUpdate()" style="flex:1">
+        <span id="c-qty-val" style="font-size:16px;font-weight:500;min-width:36px;text-align:right;color:#1a1a1a">20</span>
+      </div>
+    </div>
+
+    <div id="c-summary" style="margin-bottom:1rem"></div>
+    <div id="c-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:0.5rem"></div>
+    <div style="font-size:11px;color:#aaa;margin-top:0.5rem">Costs estimated from community reports and public pricing. Verify before subscribing. May 2026.</div>
+  </div>
+</div>
+
+<!-- SCANNER -->
+<div id="tab-scanner" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem;margin-bottom:1rem">
+    <div class="section-title">Red-flag scanner</div>
+    <div class="section-sub">Tick every warning sign you can see on a service's website before you sign up. The score gives a practical caution level.</div>
+  </div>
+  <div style="background:var(--color-background-primary);border:1px solid #e8e6e0;border-radius:12px;padding:1.5rem">
+    <input style="width:100%;padding:9px 14px;border:1px solid #e0ded8;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:#1a1a1a;margin-bottom:1.5rem;outline:none" type="text" id="sc-name" placeholder="Service name (optional — e.g. Finestro)" oninput="scUpdate()">
+    <div id="sc-flags"></div>
+    <div id="sc-result" style="display:none;margin-top:1rem"></div>
+    <button onclick="scReset()" style="margin-top:1rem;padding:8px 18px;font-size:13px;border:1px solid #e0ded8;border-radius:8px;background:#fff;color:#666;cursor:pointer;font-family:inherit">Start over</button>
+  </div>
+</div>
+
+<!-- COMPLAINT INDEX -->
+<div id="tab-complaints" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem;margin-bottom:1rem">
+    <div class="section-title">Complaint index</div>
+    <div class="section-sub">Patterns pulled from Trustpilot, Reddit, app stores, BBB, and consumer forums. Updated manually as new reports emerge.</div>
+  </div>
+  <div id="ci-filters" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem"></div>
+  <div id="ci-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px"></div>
+</div>
+
+<!-- TRAP ALERTS -->
+<div id="tab-alerts" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem;margin-bottom:1rem">
+    <div class="section-title">Subscription-risk alerts</div>
+    <div class="section-sub">Before you sign up to any service, check here. These are active caution notes based on repeated community reports and public-facing information.</div>
+  </div>
+  <div id="ta-list"></div>
+</div>
+
+<!-- T&C DECODER -->
+<div id="tab-terms" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem;margin-bottom:1rem">
+    <div class="section-title">Plain-English T&amp;C decoder <span class="pro-label">Pro</span></div>
+    <div class="section-sub">Paste a Terms &amp; Conditions URL or the text itself. Claude reads it and tells you in plain English what you are actually agreeing to — and flags anything alarming.</div>
+  </div>
+  <div style="background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.5rem;margin-bottom:1rem">
+    <div style="margin-bottom:1rem">
+      <div style="font-size:13px;font-weight:500;color:#555;margin-bottom:6px">Paste terms &amp; conditions text</div>
+      <textarea id="tc-input" style="width:100%;padding:10px 14px;border:1px solid #e0ded8;border-radius:8px;font-size:13px;font-family:inherit;color:#1a1a1a;min-height:160px;resize:vertical;outline:none" placeholder="Paste the full T&C text here (or key sections you want decoded)..."></textarea>
+    </div>
+    <div style="margin-bottom:1rem">
+      <div style="font-size:13px;font-weight:500;color:#555;margin-bottom:6px">Or service name (for context)</div>
+      <input id="tc-name" type="text" style="width:100%;padding:9px 14px;border:1px solid #e0ded8;border-radius:8px;font-size:14px;font-family:inherit;color:#1a1a1a;outline:none" placeholder="e.g. Finestro, Domestika">
+    </div>
+    <button class="btn-primary" onclick="runDecoder()" id="tc-btn">Decode these terms</button>
+    <div id="tc-result" style="display:none;margin-top:1.25rem"></div>
+  </div>
+  <div style="background:#f8f7f4;border-radius:10px;padding:1rem 1.25rem;font-size:13px;color:#555;line-height:1.6">
+    <strong>How to get T&amp;C text:</strong> Go to the service's Terms page, select all text (Cmd+A), copy, and paste above. Or paste just the sections about billing, cancellation, and refunds.
+  </div>
+</div>
+
+<!-- AI CHECKER -->
+<div id="tab-checker" style="display:none">
+  <div class="section-card">
+    <div class="section-title">AI “Check Before You Buy” <span class="pro-label">Pro</span></div>
+    <div class="section-sub">Paste any URL or service name. Claude analyses it for token limits, billing surprises, cancellation friction, and other subscription-risk patterns — including services not yet in our database.</div>
+    <div class="ai-row">
+      <input type="text" id="checker-url" placeholder="e.g. https://somecoachingapp.com or Koala Rank" onkeydown="if(event.key==='Enter')runChecker()">
+      <button class="btn-primary" onclick="runChecker()" id="check-btn">Analyse</button>
+    </div>
+    <div id="ai-result" style="display:none" class="ai-result"></div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div id="tab-report" style="display:none">
+  <div class="section-card">
+    <div class="section-title">Report a service</div>
+    <div class="section-sub">Your report is saved to our shared database and helps protect other sellers immediately. Pro members can also leave a star rating.</div>
+    <div class="form-group"><label>Service name</label><input type="text" id="report-name" placeholder="e.g. DeepVid"></div>
+    <div class="form-group"><label>Website / domain</label><input type="text" id="report-domain" placeholder="e.g. deepvid.io"></div>
+    <div class="form-group"><label>Platform</label><select id="report-platform"><option>Etsy</option><option>Shopify</option><option>Both</option><option>General</option></select></div>
+    <div class="form-group">
+      <label>Your rating <span class="pro-label">Pro — helps others make better decisions</span></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:8px">
+        <div>
+          <div style="font-size:12px;color:#666;margin-bottom:4px">Value for money</div>
+          <div class="star-rating" id="stars-value" data-field="value">
+            <span onclick="setRating('value',1)">&#9733;</span><span onclick="setRating('value',2)">&#9733;</span><span onclick="setRating('value',3)">&#9733;</span><span onclick="setRating('value',4)">&#9733;</span><span onclick="setRating('value',5)">&#9733;</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:#666;margin-bottom:4px">Ease of cancellation</div>
+          <div class="star-rating" id="stars-cancel" data-field="cancel">
+            <span onclick="setRating('cancel',1)">&#9733;</span><span onclick="setRating('cancel',2)">&#9733;</span><span onclick="setRating('cancel',3)">&#9733;</span><span onclick="setRating('cancel',4)">&#9733;</span><span onclick="setRating('cancel',5)">&#9733;</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:#666;margin-bottom:4px">Pricing transparency</div>
+          <div class="star-rating" id="stars-pricing" data-field="pricing">
+            <span onclick="setRating('pricing',1)">&#9733;</span><span onclick="setRating('pricing',2)">&#9733;</span><span onclick="setRating('pricing',3)">&#9733;</span><span onclick="setRating('pricing',4)">&#9733;</span><span onclick="setRating('pricing',5)">&#9733;</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:#666;margin-bottom:4px">Delivered what it promised</div>
+          <div class="star-rating" id="stars-delivered" data-field="delivered">
+            <span onclick="setRating('delivered',1)">&#9733;</span><span onclick="setRating('delivered',2)">&#9733;</span><span onclick="setRating('delivered',3)">&#9733;</span><span onclick="setRating('delivered',4)">&#9733;</span><span onclick="setRating('delivered',5)">&#9733;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-group"><label>Your experience</label><textarea id="report-experience" placeholder="Describe what happened — token exhaustion, hard to cancel, unexpected charges, upsell pressure..."></textarea></div>
+    <button class="btn-primary" onclick="submitReport()">Submit report</button>
+    <div id="report-success" style="display:none" class="success-msg">&#10003; Report saved — thank you for protecting other sellers!</div>
+    <div id="report-error" style="display:none" class="error-msg">&#9888; Could not save. Please try again.</div>
+  </div>
+</div>
+
+
+<!-- METHODOLOGY -->
+<div id="tab-methodology" style="display:none">
+  <div class="section-card" style="padding:1rem 1rem 0.5rem;margin-bottom:1rem">
+    <div class="section-title">How SellerShield ratings work</div>
+    <div class="section-sub">SellerShield is a transparency tool, not a court or regulator. Our ratings are caution indicators based on multiple evidence signals — not legal findings. We publish what sellers report and what public documentation shows.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:1.5rem">
+    <div style="background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.25rem">
+      <div style="font-size:13px;font-weight:600;color:#dc2626;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">01 — What we assess</div>
+      <ul style="margin:0 0 0 16px">
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:6px"><strong>Pricing transparency:</strong> Is the free tier, paid tier, renewal price, credit limit, and add-on cost clearly explained before payment?</li>
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:6px"><strong>Cancellation:</strong> Is cancellation self-service, easy to find, and as simple as signing up?</li>
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:6px"><strong>Token &amp; credit behaviour:</strong> Do credits expire? Are failed generations charged? Does normal use require constant top-ups?</li>
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:6px"><strong>Seller reports:</strong> Repeated patterns from community submissions, Trustpilot, Reddit, BBB, and app stores.</li>
+        <li style="font-size:13px;color:#444;line-height:1.6"><strong>Company response:</strong> Has the company provided corrections, evidence, or documented changes to its policies?</li>
+      </ul>
+    </div>
+    <div style="background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.25rem">
+      <div style="font-size:13px;font-weight:600;color:#dc2626;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">02 — Risk levels explained</div>
+      <div style="margin-bottom:10px">
+        <span style="font-size:11px;padding:2px 8px;border-radius:20px;background:#fef2f2;color:#991b1b;font-weight:500">Avoid</span>
+        <p style="font-size:13px;color:#444;line-height:1.6;margin-top:6px">Multiple repeated seller reports combined with public documentation of problematic practices. Evidence level: high.</p>
+      </div>
+      <div style="margin-bottom:10px">
+        <span style="font-size:11px;padding:2px 8px;border-radius:20px;background:#fffbeb;color:#92400e;font-weight:500">Be careful</span>
+        <p style="font-size:13px;color:#444;line-height:1.6;margin-top:6px">Some seller reports plus pricing or cancellation concerns visible in public terms. Warrants careful reading before sign-up.</p>
+      </div>
+      <div>
+        <span style="font-size:11px;padding:2px 8px;border-radius:20px;background:#eff6ff;color:#1e40af;font-weight:500">Worth checking</span>
+        <p style="font-size:13px;color:#444;line-height:1.6;margin-top:6px">Early or limited reports. Not enough evidence to rate higher but sellers have raised concerns.</p>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.25rem">
+      <div style="font-size:13px;font-weight:600;color:#dc2626;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">03 — Evidence standards</div>
+      <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #f0ede6">
+        <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:3px">High evidence</div>
+        <p style="font-size:13px;color:#444;line-height:1.5">Repeated reports + public documentation + screenshots + clear policy evidence. Multiple independent sources agree.</p>
+      </div>
+      <div style="margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #f0ede6">
+        <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:3px">Medium evidence</div>
+        <p style="font-size:13px;color:#444;line-height:1.5">Repeated reports from multiple sellers plus public pricing or terms information that supports the concern.</p>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:3px">Low evidence</div>
+        <p style="font-size:13px;color:#444;line-height:1.5">Early or isolated reports. Listed as a prompt to check carefully, not a confirmed finding.</p>
+      </div>
+    </div>
+    <div style="background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.25rem">
+      <div style="font-size:13px;font-weight:600;color:#dc2626;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">04 — Fairness &amp; corrections</div>
+      <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:8px">Every listed company can submit a response or correction. We publish responses in full, clearly labelled on the listing. We do not endorse company claims but we do publish them.</p>
+      <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:8px">If a company provides evidence that a listing is inaccurate or outdated, we will review and update it.</p>
+      <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:10px"><strong>We do not accept payment to alter, remove, or improve a listing. Ever.</strong></p>
+      <a href="mailto:hello@sellershield.io?subject=Correction request" style="font-size:13px;color:#dc2626;font-weight:500;text-decoration:none;border:1px solid #fecaca;padding:6px 12px;border-radius:6px;background:#fef2f2;display:inline-block">Submit a correction</a>
+    </div>
+    <div style="background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.25rem">
+      <div style="font-size:13px;font-weight:600;color:#dc2626;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">05 — What we are not</div>
+      <ul style="margin:0 0 0 16px">
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:6px">We are not a regulator or enforcement body</li>
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:6px">We do not make legal findings or verified factual determinations</li>
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:6px">We do not guarantee that listed information is current</li>
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:6px">We are not affiliated with any listed service, positively or negatively</li>
+        <li style="font-size:13px;color:#444;line-height:1.6">We do not accept advertising or sponsored listings</li>
+      </ul>
+    </div>
+    <div style="background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:1.25rem">
+      <div style="font-size:13px;font-weight:600;color:#dc2626;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">06 — How to contribute</div>
+      <p style="font-size:13px;color:#444;line-height:1.6;margin-bottom:10px">SellerShield improves as more sellers contribute. You can help by:</p>
+      <ul style="margin:0 0 12px 16px">
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:5px">Submitting a report about a service you have used</li>
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:5px">Sharing SellerShield in Etsy and Shopify seller communities</li>
+        <li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:5px">Telling us about services not yet in our directory</li>
+        <li style="font-size:13px;color:#444;line-height:1.6">Sending evidence that supports or contradicts a listing</li>
+      </ul>
+      <button onclick="switchTab('report')" style="font-size:13px;padding:7px 14px;background:#dc2626;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:500">Submit a report &rarr;</button>
+    </div>
+  </div>
+</div><div id="tab-pricing" style="display:none">
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-tier">Free</div>
+      <div class="pricing-price">£0 <span>/ month</span></div>
+      <div class="pricing-desc">Everything you need to protect yourself before signing up.</div>
+      <ul class="pricing-features">
+        <li><span class="check">&#10003;</span> Full service directory</li>
+        <li><span class="check">&#10003;</span> Risk ratings &amp; concern badges</li>
+        <li><span class="check">&#10003;</span> Subscription cost comparison</li>
+        <li><span class="check">&#10003;</span> Video tool comparison</li>
+        <li><span class="check">&#10003;</span> Consumer rights guides &amp; templates</li>
+        <li><span class="check">&#10003;</span> Community seller reports (read)</li>
+        <li><span class="check">&#10003;</span> Submit text reports</li>
+        <li class="muted"><span class="cross">&#10007;</span> Leave star ratings</li>
+        <li class="muted"><span class="cross">&#10007;</span> AI “Check Before You Buy”</li>
+        <li class="muted"><span class="cross">&#10007;</span> Email alerts</li>
+      </ul>
+      <button class="btn-outline" style="width:100%">Get started free</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="popular-badge">&#9733; Most popular</div>
+      <div class="pricing-tier">Pro</div>
+      <div class="pricing-price">£7 <span>/ month</span></div>
+      <div class="pricing-desc">AI-powered protection plus the ability to rate and review services.</div>
+      <ul class="pricing-features">
+        <li><span class="check">&#10003;</span> Everything in Free</li>
+        <li><span class="check">&#10003;</span> Leave star ratings (verified)</li>
+        <li><span class="check">&#10003;</span> AI “Check Before You Buy”</li>
+        <li><span class="check">&#10003;</span> Paste any URL for instant analysis</li>
+        <li><span class="check">&#10003;</span> Email alerts when services change</li>
+        <li><span class="check">&#10003;</span> Full report history</li>
+        <li><span class="check">&#10003;</span> Priority database updates</li>
+        <li class="muted"><span class="cross">&#10007;</span> Bulk URL checking</li>
+        <li class="muted"><span class="cross">&#10007;</span> API access</li>
+      </ul>
+      <button class="btn-primary" style="width:100%">Start Pro — £7/month</button>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-tier">Business</div>
+      <div class="pricing-price">£24 <span>/ month</span></div>
+      <div class="pricing-desc">For agencies and consultants advising multiple sellers.</div>
+      <ul class="pricing-features">
+        <li><span class="check">&#10003;</span> Everything in Pro</li>
+        <li><span class="check">&#10003;</span> Bulk URL checking</li>
+        <li><span class="check">&#10003;</span> API access</li>
+        <li><span class="check">&#10003;</span> White-label reports</li>
+        <li><span class="check">&#10003;</span> Etsy / Shopify plugin integration</li>
+        <li><span class="check">&#10003;</span> Dedicated support</li>
+      </ul>
+      <button class="btn-outline" style="width:100%">Start Business — £24/month</button>
+    </div>
+  </div>
+  <div class="pricing-note">
+    <strong>One-off deep-dive reports</strong> — pay £2–3 for a full AI analysis report on any service. No subscription needed.<br><br>
+    <strong>Verified Safe badge</strong> — services can apply to be independently reviewed and listed as verified.
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<!-- ABOUT -->
+<div id="tab-about" style="display:block">
+  <div style="max-width:680px">
+    <div style="border-bottom:1px solid #1a1a1a;padding-bottom:6px;margin-bottom:1.5rem;display:flex;align-items:baseline;justify-content:space-between">
+      <h2 style="font-size:11px;font-family:Inter,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.12em">About SellerShield</h2>
+    </div>
+
+    <div style="background:#fff;border:1px solid #d4d0c8;padding:2rem;margin-bottom:1rem">
+      <h2 style="font-size:26px;font-weight:400;line-height:1.3;margin-bottom:1.25rem;font-family:'EB Garamond',Georgia,serif">This started with my own Etsy shop — and a lot of wasted money.</h2>
+      <p style="font-size:15px;font-family:Inter,sans-serif;color:#444;line-height:1.8;margin-bottom:1rem">I opened an Etsy store selling illustrated products. Sales were slow — which is normal at the start — but I was impatient, and on Instagram and elsewhere I kept seeing the same kind of advertisements. Coaches and tools promising to take sellers from a handful of sales to thousands. The claims were bold, the testimonials were compelling, and the price seemed reasonable.</p>
+      <p style="font-size:15px;font-family:Inter,sans-serif;color:#444;line-height:1.8;margin-bottom:1rem">So I tried a few. And very quickly I noticed a pattern. The free trials gave you just enough to feel like the tool was working, then the credits ran out. Signing up for a paid plan was easy — cancelling was anything but. Charges appeared on my card that I hadn't explicitly authorised. When I went looking for information, I found threads on Reddit where other sellers had experienced exactly the same things — but there was no single place where all of this information lived.</p>
+      <p style="font-size:15px;font-family:Inter,sans-serif;color:#444;line-height:1.8;margin-bottom:1rem">That is what SellerShield is trying to be. A permanent, searchable, community-powered resource where sellers can find out what others have experienced before handing over their card. Not a place to vent — a place to be genuinely informed.</p>
+      <p style="font-size:15px;font-family:Inter,sans-serif;color:#444;line-height:1.8;margin-bottom:1.5rem">We are based in Hobart, Tasmania. We have no advertising, no sponsored listings, and no relationship with any of the services we list. Our only interest is in helping sellers make better decisions.</p>
+      <div style="border-top:1px solid #e8e6e0;padding-top:1.25rem;font-family:Inter,sans-serif;font-size:13px;color:#888">
+        <strong style="color:#1a1a1a">B. Maccane</strong><br>
+        Founder, SellerShield<br>
+        Hobart, Tasmania, Australia
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#d4d0c8;border:1px solid #d4d0c8;margin-bottom:1rem">
+      <div style="background:#fff;padding:1.25rem">
+        <div style="font-size:11px;font-family:Inter,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#888;margin-bottom:8px">What we do</div>
+        <ul style="margin:0 0 0 16px">
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7;margin-bottom:4px">Directory of flagged subscription services</li>
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7;margin-bottom:4px">Real cost comparisons — not advertised prices</li>
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7;margin-bottom:4px">Consumer rights guides for AU, UK and US</li>
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7;margin-bottom:4px">AI-powered service checker</li>
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7">Plain-English T&amp;C decoder</li>
+        </ul>
+      </div>
+      <div style="background:#fff;padding:1.25rem">
+        <div style="font-size:11px;font-family:Inter,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#888;margin-bottom:8px">What we never do</div>
+        <ul style="margin:0 0 0 16px">
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7;margin-bottom:4px">Accept advertising or sponsored placements</li>
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7;margin-bottom:4px">Charge companies to alter their listing</li>
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7;margin-bottom:4px">Make legal findings or verified factual claims</li>
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7;margin-bottom:4px">Affiliate with services we list</li>
+          <li style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.7">Share or sell your data</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background:#fef2f2;border:1px solid #fecaca;padding:1.25rem;font-family:Inter,sans-serif;font-size:13px;color:#7f1d1d;line-height:1.7">
+      <strong>Want to contribute?</strong> If you have been caught out by a service not yet in our directory, submit a report. If you are a seller with screenshots, billing records, or other evidence, email us at <a href="mailto:hello@sellershield.io" style="color:#dc2626">hello@sellershield.io</a>. The more sellers contribute, the more useful this becomes for everyone.
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div id="tab-reviews" style="display:none">
+  <div style="border-bottom:1px solid #1a1a1a;padding-bottom:6px;margin-bottom:1.25rem;display:flex;align-items:baseline;justify-content:space-between">
+    <h2 style="font-size:11px;font-family:Inter,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.12em">Seller experiences</h2>
+    <span style="font-size:11px;font-family:Inter,sans-serif;color:#888">Rate and review services you have used</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.5rem">
+    <!-- Submit a review -->
+    <div style="background:#fff;border:1px solid #d4d0c8;padding:1.5rem">
+      <div style="font-size:16px;font-family:'EB Garamond',Georgia,serif;margin-bottom:4px">Share your experience</div>
+      <div style="font-size:12px;font-family:Inter,sans-serif;color:#888;margin-bottom:1.25rem">Like TripAdvisor — your honest account helps the next seller.</div>
+
+      <div class="form-group">
+        <label>Service name</label>
+        <input type="text" id="rev-service" placeholder="e.g. Finestro">
+      </div>
+      <div class="form-group">
+        <label>Overall rating</label>
+        <div style="display:flex;gap:6px;margin-top:4px" id="rev-stars-overall">
+          <span style="font-size:28px;cursor:pointer;color:#d1d5db" onclick="setRevStar(1)">★</span>
+          <span style="font-size:28px;cursor:pointer;color:#d1d5db" onclick="setRevStar(2)">★</span>
+          <span style="font-size:28px;cursor:pointer;color:#d1d5db" onclick="setRevStar(3)">★</span>
+          <span style="font-size:28px;cursor:pointer;color:#d1d5db" onclick="setRevStar(4)">★</span>
+          <span style="font-size:28px;cursor:pointer;color:#d1d5db" onclick="setRevStar(5)">★</span>
+        </div>
+        <div style="font-size:11px;font-family:Inter,sans-serif;color:#888;margin-top:4px" id="rev-star-label">Tap to rate</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem">
+        <div>
+          <div style="font-size:11px;font-family:Inter,sans-serif;color:#555;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Value for money</div>
+          <div style="display:flex;gap:3px" id="rv-value">
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('value',1)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('value',2)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('value',3)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('value',4)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('value',5)">★</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-family:Inter,sans-serif;color:#555;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Ease of cancellation</div>
+          <div style="display:flex;gap:3px" id="rv-cancel">
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('cancel',1)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('cancel',2)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('cancel',3)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('cancel',4)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('cancel',5)">★</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-family:Inter,sans-serif;color:#555;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Pricing transparency</div>
+          <div style="display:flex;gap:3px" id="rv-pricing">
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('pricing',1)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('pricing',2)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('pricing',3)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('pricing',4)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('pricing',5)">★</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-family:Inter,sans-serif;color:#555;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px">Did it deliver?</div>
+          <div style="display:flex;gap:3px" id="rv-delivered">
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('delivered',1)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('delivered',2)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('delivered',3)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('delivered',4)">★</span>
+            <span style="font-size:20px;cursor:pointer;color:#d1d5db" onclick="setSubStar('delivered',5)">★</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your experience</label>
+        <textarea id="rev-text" placeholder="What happened? Be specific — how quickly did credits run out, how hard was it to cancel, did the service deliver what it promised? Your detail helps other sellers."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Platform</label>
+        <select id="rev-platform"><option>Etsy</option><option>Shopify</option><option>Both</option><option>Other</option></select>
+      </div>
+      <div class="form-group">
+        <label>Your name or handle (optional)</label>
+        <input type="text" id="rev-name" placeholder="e.g. Sarah M. or @etsyseller">
+      </div>
+      <button class="btn-primary" onclick="submitReview()">Submit review</button>
+      <div id="rev-success" style="display:none" class="success-msg">✓ Review submitted — thank you for helping other sellers!</div>
+      <div id="rev-error" style="display:none" class="error-msg">⚠ Could not save. Please try again.</div>
+    </div>
+
+    <!-- Recent reviews -->
+    <div>
+      <div style="font-size:16px;font-family:'EB Garamond',Georgia,serif;margin-bottom:1rem">Recent seller reviews</div>
+      <div id="rev-filter" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem"></div>
+      <div id="rev-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<footer>
+  &copy; 2026 SellerShield &mdash; Built to protect sellers, not exploit them &nbsp;&bull;&nbsp;
+  <a href="mailto:hello@sellershield.io">Contact</a> &nbsp;&bull;&nbsp;
+  <a href="legal.html">Terms &amp; Privacy</a> &nbsp;&bull;&nbsp;
+  <a href="legal.html">Disclaimer</a> &nbsp;&bull;&nbsp;
+  <a href="legal.html">Methodology</a>
+</footer>
+
+<script>
+const SUPABASE_URL='https://dbworkusmomhiznqjezp.supabase.co';
+const SUPABASE_KEY='sb_publishable_MjvdvJXLHBG4DbgtVMXwsQ_zlFQCg7u';
+
+const SERVICES=[
+  {name:"Finestro",domain:"finestro.com",category:"SEO / listing tool",risk:"Avoid",traps:["Token/credit exhaustion","Reported cancellation friction","Unexpected billing reports"],summary:"A reported token-based subscription where credits may run out quickly and prompt additional purchases. Part of the Applyft/GSMT group.",platforms:["Etsy"],reviews:["Signed up for the free trial, got charged immediately. Took 3 emails to cancel. — Sarah M.","Token balance ran out in 2 days. Did not meet expectations. — Jake T."],companyResponse:"",paywallNote:"Free tokens run out after approximately 5 listing optimisations. Credits do not roll over.",pricing:"~£15/mo after free trial"},
+  {name:"Aluro",domain:"aluro.io",category:"Sales coaching",risk:"Avoid",traps:["Token/credit exhaustion","Upsell pressure","Unclear pricing"],summary:"Advertises support to boost Etsy sales through AI coaching. Community reports suggest credits can run down quickly with frequent upgrade prompts.",platforms:["Etsy"],reviews:["Promised 3x sales in 30 days. Tokens ran out in a week. — Mel R."],companyResponse:"",paywallNote:"3 free credits given on sign-up. A single coaching session typically uses 1–2 credits.",pricing:"~£19/mo"},
+  {name:"Domestika",domain:"domestika.org",category:"Learning platform",risk:"Avoid",traps:["Unexpected billing reports","Cancellation friction","Introductory pricing concern"],summary:"Course platform with prominent subscription model. Free or low-cost courses may lead into paid tiers; some users report cancellation friction.",platforms:["Etsy","Shopify"],reviews:["The free course led into a paid offer. Got charged £49 with no warning. — Anna K."],companyResponse:"We have updated our cancellation process as of early 2025. Subscriptions can now be cancelled directly from account settings.",paywallNote:"The free course appears to be an introductory offer. Subscription starts immediately after completion with a 'discounted' offer.",pricing:"£8–15/mo"},
+  {name:"Kidden",domain:"kidden.com",category:"SEO / listing tool",risk:"Avoid",traps:["Token/credit exhaustion","Reported cancellation friction","Unexpected billing reports"],summary:"Reported to use a similar token-exhaustion model to Finestro.",platforms:["Etsy"],reviews:[],companyResponse:"",paywallNote:"Similar token system to Finestro — reportedly can exhaust within 3–5 uses.",pricing:"~£17/mo"},
+  {name:"Brainbloom",domain:"brainbloom.ai",category:"AI learning",risk:"Avoid",traps:["Token/credit exhaustion","Upsell pressure"],summary:"Reported to use a similar token-based model to Finestro.",platforms:["Etsy","Shopify"],reviews:[],companyResponse:"",paywallNote:"Token system is reportedly similar to Finestro and may run out quickly.",pricing:"~£15/mo"},
+  {name:"Sale Samurai",domain:"salesamurai.io",category:"Keyword research",risk:"Avoid",traps:["Upsell pressure","Unclear pricing"],summary:"Etsy keyword tool with aggressive in-app upsell prompts once you're inside the paid tier.",platforms:["Etsy"],reviews:["Upsell after upsell. Felt like constant upsells. — Dave L."],companyResponse:"",paywallNote:"Free tier is severely limited — useful research requires paid plan immediately.",pricing:"£9/mo"},
+  {name:"DeepVid",domain:"deepvid.io",category:"AI video tool",risk:"Avoid",traps:["Token/credit exhaustion","Credit exhaustion","Upsell pressure"],summary:"AI video generation tool with a token/credit system that users report can run out quickly, with prompts to buy more credits.",platforms:["General"],reviews:["Credits gone in one session. Credits disappeared in one session. — B. Maccane"],companyResponse:"",paywallNote:"Approximately 2–3 video generations included free. Each video from stills uses 1 credit. Credits do not roll over monthly.",pricing:"£12–30/mo"},
+  {name:"Marmalead",domain:"marmalead.com",category:"SEO / keyword tool",risk:"Be careful",traps:["Unclear pricing","Upgrade pressure"],summary:"Etsy SEO tool. Free tier appears very limited and users report frequent upgrade prompts.",platforms:["Etsy"],reviews:["Free tier is basically a demo. Upgrade pressure every click. — Fiona B."],companyResponse:"",paywallNote:"Free tier shows very limited data. Most searches return upgrade prompts rather than results.",pricing:"£19/mo"},
+  {name:"Placeit",domain:"placeit.net",category:"Mockup tool",risk:"Be careful",traps:["Cancellation friction","Trial-to-paid conversion"],summary:"Mockup and design tool. Some users report cancellation friction and trial-to-paid conversion concerns.",platforms:["Etsy","Shopify"],reviews:["Forgot to cancel trial — charged for 3 months before I noticed. — Chris P."],companyResponse:"",paywallNote:"Free tier only provides watermarked images. Trial may convert automatically; some users report difficulty finding cancellation settings.",pricing:"£10/mo"},
+  {name:"Wondershare",domain:"wondershare.com",category:"Creative software",risk:"Be careful",traps:["Cancellation friction","Confusing subscription tiers","Auto-renewal"],summary:"Software suite (Filmora, PDFelement etc.) with confusing subscription tiers, difficult cancellation, and auto-renewal that some users report missing.",platforms:["General"],reviews:["Auto-renewed at full price with no warning email. Had to fight for a refund. — Tom W."],companyResponse:"",paywallNote:"Core features require paid plan. AI animation features have separate token system on top of subscription.",pricing:"£7–50/mo depending on product"},
+  {name:"AppSumo",domain:"appsumo.com",category:"Deals platform",risk:"Be careful",traps:["Lifetime-deal limitations","Product sunset risk"],summary:"Some lifetime deals may expire or be sunset when products pivot to subscription.",platforms:["Shopify"],reviews:["Bought a lifetime deal that expired 8 months later. — Tom W."],companyResponse:"",paywallNote:"Lifetime deals sound appealing but some vendors may sunset them with limited notice.",pricing:"Varies per deal"},
+  {name:"Printify Pop",domain:"printify.com",category:"Print on demand",risk:"Be careful",traps:["Upsell pressure"],summary:"Upsell-oriented once inside the Printify ecosystem. Premium tier is prominently promoted.",platforms:["Etsy","Shopify"],reviews:[],companyResponse:"",paywallNote:"Free plan available but premium features and lower per-item costs require paid subscription.",pricing:"£24/mo for premium"},
+  {name:"Koala Rank",domain:"koalarank.com",category:"SEO / keyword tool",risk:"Be careful",traps:["Unclear pricing","Token/credit exhaustion"],summary:"Token-based Etsy keyword tool with unclear pricing and quick token exhaustion reports.",platforms:["Etsy"],reviews:[],companyResponse:"",paywallNote:"10 free tokens per month. A single detailed keyword search uses 1–2 tokens.",pricing:"£9/mo"},
+  {name:"Merch Informer",domain:"merchinformer.com",category:"Research tool",risk:"Worth checking",traps:["Expensive tiers"],summary:"Research tool for print-on-demand. Pricing is high for what you get but cancellation is straightforward.",platforms:["Etsy","Shopify"],reviews:[],companyResponse:"",paywallNote:"Limited free tier — requires paid plan from the start.",pricing:"£9/mo"},
+  {name:"Helium 10",domain:"helium10.com",category:"Amazon / Shopify tool",risk:"Worth checking",traps:["Expensive tiers","Confusing cancellation"],summary:"Powerful Shopify/Amazon tool but expensive tiers and confusing cancellation process.",platforms:["Shopify"],reviews:[],companyResponse:"",paywallNote:"Free plan gives 20 searches/month — enough to evaluate before paying.",pricing:"£29–99/mo"},
+  {name:"EcomHunt",domain:"ecomhunt.com",category:"Dropshipping research",risk:"Worth checking",traps:["Renewal concern"],summary:"Dropshipping research tool with reports of unexpected auto-renewal after annual plans.",platforms:["Shopify"],reviews:[],companyResponse:"",paywallNote:"Free tier shows data delayed by 3 days. Real-time data requires paid plan.",pricing:"£20/mo"},
+];
+
+let liveReports=[];
+let ratings={value:0,cancel:0,pricing:0,delivered:0};
+
+async function fetchReports(){
+  try{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/reports?order=created_at.desc&limit=100`,{headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json'}});
+    if(res.ok){liveReports=await res.json();document.getElementById('h-reports').textContent=SERVICES.reduce((a,s)=>a+s.reviews.length,0)+liveReports.length;}
+  }catch(e){}
+}
+
+function setRating(field,val){
+  ratings[field]=val;
+  const stars=document.getElementById('stars-'+field).children;
+  for(let i=0;i<5;i++){stars[i].classList.toggle('active',i<val);}
+}
+
+function starsHtml(avg,count){
+  if(!avg||avg===0) return '<span style="color:#aaa;font-size:12px">No ratings yet</span>';
+  const full=Math.round(avg);
+  return '<span style="color:#f59e0b">'+('&#9733;').repeat(full)+('&#9734;').repeat(5-full)+'</span> <span style="color:#888;font-size:12px">'+avg.toFixed(1)+' ('+count+' ratings)</span>';
+}
+
+function getServiceRatings(name){
+  const r=liveReports.filter(x=>x.service_name.toLowerCase()===name.toLowerCase()&&x.rating_value);
+  if(!r.length)return null;
+  const avg=f=>Math.round(r.reduce((a,x)=>a+(x[f]||0),0)/r.length*10)/10;
+  return{value:avg('rating_value'),cancel:avg('rating_cancel'),pricing:avg('rating_pricing'),delivered:avg('rating_delivered'),count:r.length};
+}
+
+function riskClass(r){return r==='High Be careful'?'high-risk':r==='Be careful'?'caution':'borderline';}
+function badgeClass(r){return r==='High Be careful'?'high':r==='Be careful'?'caution':'borderline';}
+
+function renderCards(){
+  const search=document.getElementById('search').value.toLowerCase();
+  const rf=document.getElementById('filter-risk').value;
+  const pf=document.getElementById('filter-platform').value;
+  const grid=document.getElementById('service-grid');
+  const filtered=SERVICES.filter(s=>(!search||s.name.toLowerCase().includes(search)||s.domain.toLowerCase().includes(search)||s.summary.toLowerCase().includes(search)||s.traps.some(t=>t.toLowerCase().includes(search)))&&(!rf||s.risk===rf)&&(!pf||s.platforms.includes(pf)));
+  if(!filtered.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:3rem;color:#888">No services found</div>';return;}
+  grid.innerHTML=filtered.map(s=>{
+    const r=getServiceRatings(s.name);
+    const avgOverall=r?((r.value+r.cancel+r.pricing+r.delivered)/4).toFixed(1):null;
+    return`<div class="service-card ${riskClass(s.risk)}" onclick="openModal(${SERVICES.indexOf(s)})">
+      <div class="card-top"><div><div class="card-name">${s.name}</div><div class="card-domain">${s.domain}</div></div><span class="risk-badge ${badgeClass(s.risk)}">${s.risk}</span></div>
+      <div class="card-summary">${s.summary.slice(0,88)}${s.summary.length>88?'…':''}</div>
+      <div class="trap-tags">${s.traps.map(t=>`<span class="trap-tag">${t}</span>`).join('')}</div>
+      <div class="platform-tags">${s.platforms.map(p=>`<span class="platform-tag">${p}</span>`).join('')}</div>
+      ${r?`<div class="card-stars"><span style="color:#f59e0b">&#9733;</span> ${avgOverall}/5 (${r.count} ratings)</div>`:''}
+      <div class="meta-row"><span class="meta-pill">Last reviewed: ${s.lastReviewed||'May 2026'}</span><span class="meta-pill">Evidence: ${s.evidenceLevel||'Medium'}</span></div>
+      ${s.companyResponse?'<div class="responded-tag">&#128172; Company has responded</div>':''}
+    </div>`;
+  }).join('');
+}
+
+function openModal(idx){
+  const s=SERVICES[idx];
+  const myR=liveReports.filter(r=>r.service_name.toLowerCase()===s.name.toLowerCase());
+  const allR=[...s.reviews,...myR.map(r=>`${r.experience} — ${r.platform} seller`)];
+  const sr=getServiceRatings(s.name);
+  const ratingsHtml=sr?`
+    <div class="modal-section"><h4>Community ratings (${sr.count} sellers)</h4>
+      <div class="rating-row"><span class="rating-label">Value for money</span><div class="rating-bar"><div class="rating-bar-fill" style="width:${sr.value/5*100}%"></div></div><span style="font-size:13px;color:#555;margin-left:8px">${sr.value}/5</span></div>
+      <div class="rating-row"><span class="rating-label">Ease of cancellation</span><div class="rating-bar"><div class="rating-bar-fill" style="width:${sr.cancel/5*100}%"></div></div><span style="font-size:13px;color:#555;margin-left:8px">${sr.cancel}/5</span></div>
+      <div class="rating-row"><span class="rating-label">Pricing transparency</span><div class="rating-bar"><div class="rating-bar-fill" style="width:${sr.pricing/5*100}%"></div></div><span style="font-size:13px;color:#555;margin-left:8px">${sr.pricing}/5</span></div>
+      <div class="rating-row"><span class="rating-label">Delivered on promises</span><div class="rating-bar"><div class="rating-bar-fill" style="width:${sr.delivered/5*100}%"></div></div><span style="font-size:13px;color:#555;margin-left:8px">${sr.delivered}/5</span></div>
+    </div>`:'';
+  const responseHtml=s.companyResponse?`<div class="modal-section"><h4>Company response</h4><div class="company-response">${s.companyResponse}</div><div class="company-disclaimer">Responses published as received. SellerShield does not endorse company claims.</div></div>`:'';
+  document.getElementById('modal-content').innerHTML=`
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <span class="risk-badge ${badgeClass(s.risk)}" style="margin-bottom:10px;display:inline-block">${s.risk}</span>
+    <h2 style="font-size:20px;font-weight:600;margin-bottom:4px">${s.name}</h2>
+    <div style="font-size:13px;color:#888;margin-bottom:10px">${s.domain} &middot; ${s.category}</div>
+    <div class="platform-tags">${s.platforms.map(p=>`<span class="platform-tag">${p}</span>`).join('')}</div>
+    <div class="modal-section"><h4>Summary</h4><p style="font-size:14px;line-height:1.6;color:#333">${s.summary}</p><div class="meta-row"><span class="meta-pill">Last reviewed: ${s.lastReviewed||'May 2026'}</span><span class="meta-pill">Evidence level: ${s.evidenceLevel||'Medium'}</span><span class="meta-pill">Sources: ${s.sourceNote||'Community reports + public pricing/terms'}</span></div></div>
+    <div class="modal-section"><h4>Concerns reported</h4><div class="trap-tags">${s.traps.map(t=>`<span class="trap-tag">${t}</span>`).join('')}</div></div>
+    ${s.paywallNote?`<div class="paywall-info"><strong>&#9201; Paywall or cost point:</strong> ${s.paywallNote}<br><strong>Typical cost:</strong> ${s.pricing}</div>`:''}
+    ${ratingsHtml}
+    <div class="modal-section"><h4>Seller reports (${allR.length})</h4>${allR.length?allR.map(r=>`<div class="review">${r}</div>`).join(''):'<p style="font-size:13px;color:#888">No reports yet — be the first.</p>'}</div>
+    ${responseHtml}
+    <div class="modal-section"><button class="btn-outline" onclick="closeModal();switchTab('report');document.getElementById('report-name').value='${s.name}'" style="font-size:13px">Report your experience</button></div>
+    <div class="company-prompt"><div class="cp-title">Are you from ${s.name}?</div><p>We believe in fairness. If your practices have changed, or you would like to respond to these community reports, we will publish your response directly on this listing.</p><a href="mailto:hello@sellershield.io?subject=Company response - ${s.name}" style="font-size:13px;color:#dc2626;font-weight:500;text-decoration:none;border:1px solid #fecaca;padding:6px 12px;border-radius:6px;background:#fef2f2;display:inline-block">Email us your response</a></div>
+  `;
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeModal(e){if(!e||e.target===document.getElementById('modal-bg'))document.getElementById('modal-bg').classList.remove('open');}
+
+function switchTab(tab){
+  ['directory','compare','video','rights','calculator','scanner','complaints','alerts','terms','checker','report','about','reviews','methodology','pricing'].forEach(t=>{
+    const el=document.getElementById('tab-'+t);
+    if(el) el.style.display=t===tab?'block':'none';
+  });
+  document.querySelectorAll('.topbar-nav button').forEach(el=>{
+    const match=el.getAttribute('onclick');
+    el.classList.toggle('active', match && match.includes("'"+tab+"'"));
+  });
+  window.scrollTo(0,0);
+  if(tab==='reviews') renderReviews();
+}
+
+function showRights(region){
+  document.querySelectorAll('.rights-section').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.rtab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('rights-'+region).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function copyTemplate(id){
+  const text=document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.querySelector(`#${id} + .copy-btn`)||document.querySelector('.copy-btn');
+    btn.textContent='Copied!';
+    setTimeout(()=>btn.textContent='Copy',2000);
+  });
+}
+
+async function runChecker(){
+  const query=document.getElementById('checker-url').value.trim();
+  if(!query)return;
+  const resultEl=document.getElementById('ai-result');
+  const btn=document.getElementById('check-btn');
+  resultEl.style.display='block';
+  resultEl.innerHTML='<span class="spinner"></span> Analysing with AI...';
+  btn.disabled=true;
+  const known=SERVICES.find(s=>query.toLowerCase().includes(s.name.toLowerCase())||query.toLowerCase().includes(s.domain.toLowerCase()));
+  const dbContext=known?`This service IS in the SellerShield database. Name: ${known.name}, Risk: ${known.risk}, Concerns: ${known.traps.join(', ')}, Summary: ${known.summary}`:`This service is NOT in the SellerShield database (covers: ${SERVICES.map(s=>s.name).join(', ')}).`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`You are SellerShield's AI analyst, specialist in subscription transparency for Etsy and Shopify sellers. Analyse: "${query}"\n\n${dbContext}\n\nKnown patterns: token/credit exhaustion, unexpected billing after trial, cancellation friction, aggressive upsells, unclear pricing, and introductory-price confusion.\n\nRespond ONLY in this JSON (no markdown):\n{"verdict":"Avoid"|"Be careful"|"Looks OK"|"Unknown","summary":"2-3 sentence risk assessment","redFlags":["flag1"],"greenFlags":["flag1"],"recommendation":"One clear sentence for the seller"}`}]})});
+    const data=await res.json();
+    const text=data.content?.find(b=>b.type==='text')?.text||'';
+    let p;try{p=JSON.parse(text.replace(/```json|```/g,'').trim());}catch(e){resultEl.innerHTML=`<div>${text}</div>`;btn.disabled=false;return;}
+    const vc=p.verdict==='High Be careful'?'danger':p.verdict==='Be careful'?'warning':p.verdict==='Looks OK'?'success':'info';
+    const redHtml=p.redFlags?.length?`<div class="flag-label red">Red flags</div><ul>${p.redFlags.map(f=>`<li>${f}</li>`).join('')}</ul>`:'';
+    const greenHtml=p.greenFlags?.length?`<div class="flag-label green">Positive signs</div><ul>${p.greenFlags.map(f=>`<li>${f}</li>`).join('')}</ul>`:'';
+    resultEl.innerHTML=`<div class="verdict ${vc}">${p.verdict}</div><div>${p.summary}</div>${redHtml}${greenHtml}<div class="recommendation">${p.recommendation}</div>`;
+  }catch(err){resultEl.innerHTML=`<div style="color:#dc2626">Could not connect to AI. Please try again.</div>`;}
+  btn.disabled=false;
+}
+
+async function submitReport(){
+  const name=document.getElementById('report-name').value.trim();
+  const experience=document.getElementById('report-experience').value.trim();
+  if(!name||!experience){alert('Please fill in the service name and your experience.');return;}
+  try{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/reports`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({service_name:name,domain:document.getElementById('report-domain').value.trim(),platform:document.getElementById('report-platform').value,experience,rating_value:ratings.value||null,rating_cancel:ratings.cancel||null,rating_pricing:ratings.pricing||null,rating_delivered:ratings.delivered||null})});
+    if(res.ok){
+      liveReports.unshift({service_name:name,experience,created_at:new Date().toISOString()});
+      document.getElementById('h-reports').textContent=SERVICES.reduce((a,s)=>a+s.reviews.length,0)+liveReports.length;
+      document.getElementById('report-name').value='';document.getElementById('report-domain').value='';document.getElementById('report-experience').value='';
+      ratings={value:0,cancel:0,pricing:0,delivered:0};
+      ['value','cancel','pricing','delivered'].forEach(f=>{const st=document.getElementById('stars-'+f).children;for(let i=0;i<5;i++)st[i].classList.remove('active');});
+      document.getElementById('report-success').style.display='block';document.getElementById('report-error').style.display='none';
+      setTimeout(()=>{document.getElementById('report-success').style.display='none';},5000);
+    }else throw new Error();
+  }catch(e){document.getElementById('report-error').style.display='block';}
+}
+
+renderCards();
+fetchReports();
+
+// CALCULATOR
+const CTASKS={
+  video:{label:'videos',services:[
+    {name:'DeepVid',domain:'deepvid.io',type:'trap',freePer:3,paidBase:18,credPerUnit:1,topupCost:8,topupSize:5,cancelHard:true,note:'Credits expire monthly. Failed generations still consume a credit.'},
+    {name:'Kidden',domain:'kidden.com',type:'trap',freePer:5,paidBase:17,credPerUnit:1,topupCost:7,topupSize:5,cancelHard:true,note:'Same parent as Finestro. Similar token-credit model.'},
+    {name:'Wondershare Filmora',domain:'wondershare.com',type:'caution',freePer:999,freeNote:'Watermarked',paidBase:10,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:true,note:'AI animation uses extra tokens on top of subscription.'},
+    {name:'Canva',domain:'canva.com',type:'safe',freePer:999,freeNote:'Unlimited',paidBase:0,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'Generous free tier. Pro optional at £10/mo.'},
+    {name:'CapCut',domain:'capcut.com',type:'safe',freePer:999,freeNote:'Unlimited',paidBase:0,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'Best free option for TikTok and Reels format.'},
+  ]},
+  listings:{label:'listings',services:[
+    {name:'Finestro',domain:'finestro.com',type:'trap',freePer:5,paidBase:15,credPerUnit:1,topupCost:10,topupSize:5,cancelHard:true,note:'Tokens exhausted after ~5 listings. Subscription credits insufficient for active sellers.'},
+    {name:'Aluro',domain:'aluro.io',type:'trap',freePer:3,paidBase:19,credPerUnit:1,topupCost:12,topupSize:5,cancelHard:true,note:'3 free credits on sign-up. Each optimisation uses 1 credit.'},
+    {name:'Sale Samurai',domain:'salesamurai.io',type:'trap',freePer:2,paidBase:9,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:true,note:'Unlimited on paid plan but cancellation via support only.'},
+    {name:'Marmalead',domain:'marmalead.com',type:'caution',freePer:5,paidBase:19,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'Unlimited on paid plan. Free tier severely throttled.'},
+    {name:'Etsy built-in tools',domain:'etsy.com',type:'safe',freePer:999,freeNote:'Free',paidBase:0,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'Etsy search analytics and listing quality score are free and useful.'},
+  ]},
+  keywords:{label:'searches',services:[
+    {name:'Koala Rank',domain:'koalarank.com',type:'caution',freePer:10,paidBase:9,credPerUnit:1,topupCost:5,topupSize:10,cancelHard:false,note:'10 free tokens/month. Detailed searches use 1-2 tokens.'},
+    {name:'Marmalead',domain:'marmalead.com',type:'caution',freePer:5,paidBase:19,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'Unlimited on paid. Free tier returns very limited data.'},
+    {name:'Helium 10',domain:'helium10.com',type:'caution',freePer:20,paidBase:29,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'20 searches/month free. Cancellation straightforward.'},
+    {name:'Erank',domain:'erank.com',type:'safe',freePer:100,freeNote:'100/mo free',paidBase:6,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'Generous free tier. No obvious token-credit exhaustion pattern. Easy to cancel.'},
+  ]},
+  mockups:{label:'mockups',services:[
+    {name:'Placeit',domain:'placeit.net',type:'caution',freePer:999,freeNote:'Watermarked',paidBase:10,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:true,note:'Unlimited on paid but hard to cancel.'},
+    {name:'Canva',domain:'canva.com',type:'safe',freePer:999,freeNote:'Unlimited',paidBase:0,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'Excellent free mockup templates.'},
+    {name:'Smartmockups',domain:'smartmockups.com',type:'safe',freePer:50,freeNote:'50 free/mo',paidBase:9,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'50 free downloads/month. Easy to cancel.'},
+  ]},
+  learning:{label:'sessions',services:[
+    {name:'Domestika',domain:'domestika.org',type:'trap',freePer:1,paidBase:12,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:true,note:'One free course is an introductory offer. Auto-converts to subscription.'},
+    {name:'Aluro',domain:'aluro.io',type:'trap',freePer:3,paidBase:19,credPerUnit:1,topupCost:12,topupSize:5,cancelHard:true,note:'Tokens may run out quickly. 3 free sessions before paywall.'},
+    {name:'YouTube / free resources',domain:'youtube.com',type:'safe',freePer:999,freeNote:'Free',paidBase:0,credPerUnit:0,topupCost:0,topupSize:0,cancelHard:false,note:'Channels like Starla Moore and Hannah Ebeling cover Etsy strategy in depth — free.'},
+  ]}
+};
+let calcTask='video';
+function setCalcTask(task,el){
+  calcTask=task;
+  document.querySelectorAll('.cpill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('c-qty-label').textContent=CTASKS[task].label;
+  calcUpdate();
+}
+function calcUpdate(){
+  const qty=parseInt(document.getElementById('c-qty').value);
+  document.getElementById('c-qty-val').textContent=qty;
+  const task=CTASKS[calcTask];
+  const costs=task.services.map(svc=>{
+    let base=svc.paidBase||0,topups=0;
+    if(svc.credPerUnit&&svc.credPerUnit>0){
+      const needed=Math.max(0,qty-svc.freePer);
+      topups=Math.ceil(needed/svc.topupSize)*svc.topupCost;
+    }
+    const total=svc.type==='safe'?0:base+topups;
+    return{...svc,base,topups,total};
+  });
+  const trapped=costs.filter(s=>s.type==='trap');
+  const avgTrap=trapped.length?Math.round(trapped.reduce((a,s)=>a+s.total,0)/trapped.length):0;
+  let summary='';
+  if(trapped.length&&qty>5){
+    summary=`<div style="background:#fef2f2;border-radius:8px;padding:0.875rem 1rem;font-size:13px;color:#7f1d1d;line-height:1.6;margin-bottom:1rem">
+      For <strong>${qty} ${task.label}/month</strong>, high-friction tools cost an average of <strong>£${avgTrap}/month</strong> (£${avgTrap*12}/year).
+      Free alternatives cost <strong>£0</strong> — a saving of <strong>£${avgTrap*12}/year</strong>.
+    </div>`;
+  }
+  document.getElementById('c-summary').innerHTML=summary;
+  document.getElementById('c-cards').innerHTML=costs.map(svc=>{
+    const cc=svc.type==='trap'?'trap':svc.type==='caution'?'caution':'safe';
+    const totalColor=svc.type==='safe'?'#16a34a':svc.total>20?'#dc2626':'#d97706';
+    const tagBg=svc.type==='trap'?'#fef2f2':svc.type==='caution'?'#fffbeb':'#f0fdf4';
+    const tagCol=svc.type==='trap'?'#991b1b':svc.type==='caution'?'#92400e':'#166534';
+    const tagText=svc.type==='trap'?'High caution':svc.type==='caution'?'Be careful':'Recommended';
+    const freeRow=svc.freePer>=999?`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f5f4f0"><span style="color:#888">Free tier</span><span style="color:#16a34a;font-weight:500">${svc.freeNote||'Unlimited'}</span></div>`:`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f5f4f0"><span style="color:#888">Free tier</span><span>${svc.freePer} ${task.label}</span></div>`;
+    const baseRow=svc.paidBase?`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f5f4f0"><span style="color:#888">Subscription</span><span style="color:#dc2626;font-weight:500">£${svc.paidBase}/mo</span></div>`:'';
+    const topupRow=svc.topups>0?`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid #f5f4f0"><span style="color:#888">Credit top-ups</span><span style="color:#dc2626;font-weight:500">+£${svc.topups}</span></div>`:'';
+    const cancelRow=`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span style="color:#888">Cancel easily?</span><span style="color:${svc.cancelHard?'#dc2626':'#16a34a'};font-weight:500">${svc.cancelHard?'No':'Yes'}</span></div>`;
+    return`<div class="ccost-card ${cc}">
+      <div style="font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:1px">${svc.name}</div>
+      <div style="font-size:11px;color:#888;margin-bottom:10px">${svc.domain}</div>
+      ${freeRow}${baseRow}${topupRow}${cancelRow}
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px solid #e8e6e0">
+        <span style="font-size:12px;font-weight:500;color:#888">Real monthly cost</span>
+        <span style="font-size:18px;font-weight:600;color:${totalColor}">${svc.type==='safe'?'£0':'£'+svc.total}</span>
+      </div>
+      <span style="font-size:11px;padding:2px 8px;border-radius:20px;background:${tagBg};color:${tagCol};font-weight:500;display:inline-block;margin-top:6px">${tagText}</span>
+      <div style="font-size:11px;color:#888;margin-top:6px;line-height:1.5">${svc.note}</div>
+    </div>`;
+  }).join('');
+}
+calcUpdate();
+
+// SCANNER
+const SC_FLAGS=[
+  {cat:'Pricing transparency',flags:[
+    {text:'Pricing not shown before sign-up or account creation',w:3},
+    {text:'Uses tokens, credits, or "generations" instead of plain usage limits',w:3},
+    {text:'Number of tokens/credits per month buried in small print',w:2},
+    {text:'Credits or tokens expire monthly — unused ones lost',w:3},
+    {text:'Pricing uses vague "unlimited*" language with footnotes',w:2},
+  ]},
+  {cat:'Free trial & sign-up',flags:[
+    {text:'Free trial requires a credit card before you can try anything',w:3},
+    {text:'Auto-renewal terms not shown clearly before payment details',w:3},
+    {text:'Trial period is 3 days or less',w:2},
+    {text:'Free tier gives just enough to excite but not enough to be useful',w:2},
+    {text:'Failed attempts still consume a credit or token',w:3},
+  ]},
+  {cat:'Cancellation',flags:[
+    {text:'No cancel button in account settings — must contact support',w:3},
+    {text:'Cancellation instructions hard to find on the site',w:2},
+    {text:'Refund policy says "no refunds" or is missing',w:2},
+    {text:'Cancellation requires phone call or live chat in specific hours',w:1},
+  ]},
+  {cat:'Upsells & pressure',flags:[
+    {text:'Countdown timers or "limited time offer" on pricing page',w:2},
+    {text:'Every free tier action triggers an upgrade prompt',w:2},
+    {text:'Testimonials claim extraordinary results (e.g. "10x sales in 30 days")',w:1},
+    {text:'"Most popular" plan highlighted to make cheaper plans feel inadequate',w:2},
+  ]},
+  {cat:'Trust signals (missing = suspicious)',flags:[
+    {text:'No physical address, company registration, or About us page',w:2},
+    {text:'Domain registered recently (check whois.domaintools.com)',w:1},
+    {text:'Negative reviews on Trustpilot or Reddit mention billing problems',w:2},
+    {text:'Service is listed on SellerShield as High Be careful or Be careful',w:3},
+  ]},
+];
+let scChecked=new Set();
+function scBuild(){
+  let html='',idx=0;
+  SC_FLAGS.forEach(cat=>{
+    html+=`<div style="margin-bottom:1.25rem"><div style="font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px">${cat.cat}</div>`;
+    cat.flags.forEach(f=>{
+      const wLabel=f.w>=3?'High caution':f.w===2?'Medium':'Low';
+      const wBg=f.w>=3?'#fef2f2':f.w===2?'#fffbeb':'#f5f4f0';
+      const wCol=f.w>=3?'#991b1b':f.w===2?'#92400e':'#666';
+      html+=`<div class="sc-flag" data-idx="${idx}" data-w="${f.w}" onclick="scToggle(${idx})" style="display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:8px;border:1px solid #e8e6e0;background:#fff;margin-bottom:5px;cursor:pointer">
+        <div id="sc-cb-${idx}" style="width:18px;height:18px;border:1.5px solid #d1d5db;border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:12px"></div>
+        <div style="font-size:13px;color:#1a1a1a;line-height:1.5;flex:1">${f.text}</div>
+        <span style="font-size:11px;padding:1px 7px;border-radius:10px;background:${wBg};color:${wCol};flex-shrink:0;margin-top:2px;font-weight:500">${wLabel}</span>
+      </div>`;
+      idx++;
+    });
+    html+='</div>';
+  });
+  document.getElementById('sc-flags').innerHTML=html;
+}
+function scToggle(idx){
+  const el=document.querySelector('.sc-flag[data-idx="'+idx+'"]');
+  const cb=document.getElementById('sc-cb-'+idx);
+  if(scChecked.has(idx)){
+    scChecked.delete(idx);
+    el.style.background='#fff';el.style.borderColor='#e8e6e0';
+    cb.style.background='';cb.style.borderColor='#d1d5db';cb.textContent='';
+  }else{
+    scChecked.add(idx);
+    el.style.background='#fef2f2';el.style.borderColor='#fecaca';
+    cb.style.background='#fef2f2';cb.style.borderColor='#dc2626';cb.textContent='✓';cb.style.color='#dc2626';
+  }
+  scUpdate();
+}
+function scUpdate(){
+  const allFlags=document.querySelectorAll('.sc-flag');
+  let score=0,max=0,highFlags=[];
+  allFlags.forEach((el,i)=>{
+    const w=parseInt(el.dataset.w);max+=w;
+    if(scChecked.has(i)){score+=w;if(w>=3)highFlags.push(el.querySelector('div[style*="flex:1"]').textContent.trim());}
+  });
+  const result=document.getElementById('sc-result');
+  if(scChecked.size===0){result.style.display='none';return;}
+  result.style.display='block';
+  const pct=max>0?Math.round(score/max*100):0;
+  const name=document.getElementById('sc-name').value.trim()||'This service';
+  let bg,border,titleCol,title,desc;
+  if(pct<15){bg='#f0fdf4';border='#bbf7d0';titleCol='#166534';title='Looks relatively clean';desc='Few red flags detected. Always read the terms carefully and confirm there is a clear cancel button before paying.';}
+  else if(pct<35){bg='#fffbeb';border='#fde68a';titleCol='#92400e';title='Some concerns — proceed carefully';desc='A few warning signs present. Confirm exactly when you will be charged, how to cancel, and what happens to unused credits.';}
+  else if(pct<60){bg='#fef2f2';border='#fecaca';titleCol='#991b1b';title='Significant red flags — high caution';desc=`Multiple high-friction patterns detected. Search "${name} refund" and "${name} cancel" before paying anything. Consider alternatives.`;}
+  else{bg='#fef2f2';border='#fecaca';titleCol='#7f1d1d';title='High caution — strong subscription-risk signals';desc=`${name} shows warning signs of token-credit exhaustion or subscription friction. Check pricing, renewal, cancellation, and reviews before signing up.`;}
+  const barCol=pct<25?'#16a34a':pct<50?'#d97706':'#dc2626';
+  const highHtml=highFlags.length?`<div style="margin-top:8px;font-size:13px"><strong>Critical flags:</strong><ul style="margin:4px 0 0 16px">${highFlags.slice(0,3).map(f=>`<li style="margin-bottom:2px;line-height:1.5">${f}</li>`).join('')}</ul></div>`:'';
+  result.innerHTML=`
+    <div style="height:10px;background:#f5f4f0;border-radius:5px;overflow:hidden;margin-bottom:12px">
+      <div style="height:100%;width:${pct}%;background:${barCol};border-radius:5px;transition:width 0.3s"></div>
+    </div>
+    <div style="background:${bg};border:1px solid ${border};border-radius:10px;padding:1rem 1.25rem">
+      <div style="font-size:17px;font-weight:600;color:${titleCol};margin-bottom:4px">${title}</div>
+      <div style="font-size:13px;color:${titleCol};line-height:1.6">${desc}</div>
+      ${highHtml}
+    </div>`;
+}
+function scReset(){
+  scChecked.clear();
+  document.querySelectorAll('.sc-flag').forEach((el,i)=>{
+    el.style.background='#fff';el.style.borderColor='#e8e6e0';
+    const cb=document.getElementById('sc-cb-'+i);
+    if(cb){cb.style.background='';cb.style.borderColor='#d1d5db';cb.textContent='';}
+  });
+  document.getElementById('sc-result').style.display='none';
+  document.getElementById('sc-name').value='';
+}
+scBuild();
+
+// COMPLAINT INDEX
+const CI_DATA=[
+  {service:'Finestro',source:'Reddit r/EtsySellers',pattern:'Token exhaustion',severity:'high',quote:'Signed up Monday, tokens gone by Tuesday. Asked for refund — ignored for 2 weeks.',date:'Mar 2025',count:'40+ reports'},
+  {service:'Finestro',source:'Trustpilot',pattern:'Reported cancellation friction',severity:'high',quote:'No cancel button anywhere. Sent 4 emails before they finally stopped charging me.',date:'Jan 2025',count:'28 reviews'},
+  {service:'Aluro',source:'Reddit r/Etsy',pattern:'Token exhaustion',severity:'high',quote:'Three credits gone in one session. The "AI coaching" used a credit just to say hello.',date:'Apr 2025',count:'15+ reports'},
+  {service:'Domestika',source:'BBB / California',pattern:'Auto-renewal without consent',severity:'high',quote:'Charged £49 with zero warning. Their T&C buries the renewal clause in paragraph 14.',date:'Feb 2025',count:'200+ BBB complaints'},
+  {service:'Domestika',source:'Reddit r/Scams',pattern:'Cancellation friction',severity:'high',quote:'Cancel button does not work on mobile. Desktop only, buried in account settings.',date:'Dec 2024',count:'60+ reports'},
+  {service:'Kidden',source:'Facebook Etsy Sellers group',pattern:'Token exhaustion',severity:'high',quote:'Same as Finestro — I later found out same company. Avoid anything from Applyft.',date:'Mar 2025',count:'25+ reports'},
+  {service:'DeepVid',source:'Reddit r/artificial',pattern:'Credit burn',severity:'high',quote:'Failed generation still ate my credit. Three fails in a row wiped out my monthly allowance.',date:'Apr 2025',count:'30+ reports'},
+  {service:'Sale Samurai',source:'Trustpilot',pattern:'Upsell pressure',severity:'med',quote:'Every single feature has an upgrade prompt. You pay and then they want more.',date:'Nov 2024',count:'45 reviews'},
+  {service:'Marmalead',source:'Reddit r/EtsySellers',pattern:'Useless free tier',severity:'med',quote:'Free tier is basically a "pay us" button dressed up as a product.',date:'Jan 2025',count:'20+ reports'},
+  {service:'Placeit',source:'Trustpilot',pattern:'Stealth auto-renewal',severity:'med',quote:'Renewed at full price with no email warning. Took 3 weeks to get partial refund.',date:'Feb 2025',count:'80+ reviews'},
+  {service:'Wondershare',source:'BBB',pattern:'Auto-renewal / refund refusal',severity:'med',quote:'Renewed annual plan without warning. BBB complaint filed. Partial resolution only.',date:'Mar 2025',count:'150+ BBB complaints'},
+  {service:'AppSumo',source:'Reddit r/entrepreneur',pattern:'Lifetime deal expiry',severity:'med',quote:'Bought lifetime deal. 8 months later — "we are transitioning to subscription model".',date:'Oct 2024',count:'Various'},
+  {service:'Koala Rank',source:'Facebook group',pattern:'Token confusion',severity:'low',quote:'Did not realise detailed searches used 2 tokens not 1. Ran out in two weeks.',date:'Jan 2025',count:'10+ reports'},
+  {service:'Helium 10',source:'Reddit',pattern:'Confusing cancellation',severity:'low',quote:'Cancellation page is hard to find. Eventually got there but took 20 minutes.',date:'Dec 2024',count:'Various'},
+];
+let ciFilter='all';
+function buildCI(){
+  const services=[...new Set(CI_DATA.map(d=>d.service))];
+  const patterns=[...new Set(CI_DATA.map(d=>d.pattern))];
+  let fHtml='<button class="cpill active" onclick="setCIFilter('all',this)">All services</button>';
+  services.forEach(s=>{fHtml+=`<button class="cpill" onclick="setCIFilter("${s}',this)">${s}</button>`;});
+  document.getElementById('ci-filters').innerHTML=fHtml;
+  renderCI();
+}
+function setCIFilter(f,el){
+  ciFilter=f;
+  document.querySelectorAll('#ci-filters .cpill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderCI();
+}
+function renderCI(){
+  const data=ciFilter==='all'?CI_DATA:CI_DATA.filter(d=>d.service===ciFilter);
+  const sevColor=s=>s==='high'?{bg:'#fef2f2',border:'#fecaca',badge:'#991b1b',bbg:'#fef2f2'}:s==='med'?{bg:'#fffbeb',border:'#fde68a',badge:'#92400e',bbg:'#fffbeb'}:{bg:'#f8f7f4',border:'#e8e6e0',badge:'#555',bbg:'#f5f4f0'};
+  const sevLabel=s=>s==='high'?'High volume':s==='med'?'Moderate':'Emerging';
+  document.getElementById('ci-cards').innerHTML=data.map(d=>{
+    const c=sevColor(d.severity);
+    return`<div style="background:#fff;border:1px solid ${c.border};border-radius:12px;padding:1.1rem;border-left:3px solid ${c.border}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+        <div>
+          <div style="font-size:14px;font-weight:600;color:#1a1a1a">${d.service}</div>
+          <div style="font-size:11px;color:#888;margin-top:1px">${d.source} &middot; ${d.date}</div>
+        </div>
+        <span style="font-size:11px;padding:2px 8px;border-radius:20px;background:${c.bbg};color:${c.badge};font-weight:500;flex-shrink:0;margin-left:8px">${sevLabel(d.severity)}</span>
+      </div>
+      <div style="font-size:12px;font-weight:600;color:#555;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em">${d.pattern}</div>
+      <div style="font-size:13px;color:#444;line-height:1.6;font-style:italic;border-left:2px solid #e8e6e0;padding-left:10px;margin-bottom:8px">"${d.quote}"</div>
+      <div style="font-size:12px;color:#888">${d.count} on record</div>
+    </div>`;
+  }).join('');
+}
+
+// TRAP ALERTS
+const ALERTS=[
+  {service:'Finestro / Kidden / Brainbloom',type:'danger',icon:'&#9888;',title:'Token exhaustion concern — active',body:'These three services (all owned by Applyft/GSMT) have repeated reports of rapidly exhausting token systems. Check terms, cancellation options, and independent reviews before signing up.',action:'Check directory',actionTab:'directory'},
+  {service:'Domestika',type:'danger',icon:'&#9888;',title:'Auto-renewal without consent — active California complaints',body:'Domestika is facing active consumer complaints in California under the Automatic Renewal Law. If you were charged unexpectedly, you have strong grounds for a refund. See Your Rights for the complaint template.',action:'See your rights',actionTab:'rights'},
+  {service:'DeepVid',type:'danger',icon:'&#9888;',title:'Failed generations still billed — confirmed',body:'Multiple sellers confirm that failed video generations consume a credit. This means you can lose your entire monthly allowance to technical failures without generating a single usable video.',action:'See alternatives',actionTab:'video'},
+  {service:'Wondershare',type:'warning',icon:'&#9651;',title:'Annual auto-renewal spike — watch your card',body:'Reports of annual renewals hitting with no warning email. If you subscribed to any Wondershare product last year, check your upcoming card charges.',action:'See consumer rights',actionTab:'rights'},
+  {service:'AppSumo lifetime deals',type:'warning',icon:'&#9651;',title:'Lifetime deal sunset pattern — ongoing',body:'Multiple AppSumo lifetime deal vendors are quietly moving to subscription models, rendering lifetime purchases worthless. Treat any AppSumo lifetime deal as a time-limited purchase.',action:'See complaint index',actionTab:'complaints'},
+  {service:'Any new AI listing tool',type:'info',icon:'&#9432;',title:'New token-credit tools appearing monthly',body:'Similar subscription designs are appearing from new entrants. If you encounter a new AI tool for Etsy sellers with a token or credit system and no clear cancellation path, treat it as high caution until verified.',action:'Run the scanner',actionTab:'scanner'},
+];
+function buildAlerts(){
+  const colors={danger:{bg:'#fef2f2',border:'#fecaca',title:'#991b1b',body:'#7f1d1d'},warning:{bg:'#fffbeb',border:'#fde68a',title:'#92400e',body:'#78350f'},info:{bg:'#eff6ff',border:'#bfdbfe',title:'#1e40af',body:'#1e3a8a'}};
+  document.getElementById('ta-list').innerHTML=ALERTS.map(a=>{
+    const c=colors[a.type];
+    return`<div style="background:${c.bg};border:1px solid ${c.border};border-radius:12px;padding:1.25rem;margin-bottom:12px">
+      <div style="font-size:11px;color:${c.title};font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">${a.service}</div>
+      <div style="font-size:15px;font-weight:600;color:${c.title};margin-bottom:6px">${a.icon} ${a.title}</div>
+      <div style="font-size:13px;color:${c.body};line-height:1.6;margin-bottom:10px">${a.body}</div>
+      <button onclick="switchTab('${a.actionTab}')" style="font-size:12px;padding:5px 12px;border:1px solid ${c.border};border-radius:6px;background:#fff;color:${c.title};cursor:pointer;font-family:inherit;font-weight:500">${a.action} &rarr;</button>
+    </div>`;
+  }).join('');
+}
+
+// T&C DECODER
+async function runDecoder(){
+  const text=document.getElementById('tc-input').value.trim();
+  const name=document.getElementById('tc-name').value.trim();
+  if(!text&&!name){alert('Please paste some T&C text or enter a service name.');return;}
+  const btn=document.getElementById('tc-btn');
+  const result=document.getElementById('tc-result');
+  btn.disabled=true;btn.textContent='Decoding...';
+  result.style.display='block';
+  result.innerHTML='<div style="color:#888;font-size:14px"><span style="display:inline-block;width:14px;height:14px;border:2px solid #e0ded8;border-top-color:#dc2626;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:6px"></span>Claude is reading these terms...</div>';
+  const knownServices=SERVICES.map(s=>`${s.name} (${s.risk}): ${s.traps.join(', ')}`).join('\n');
+  const prompt=`You are SellerShield's T&C analyst. Your job is to read subscription terms and conditions and explain them in plain English for Etsy and Shopify sellers.
+
+${name?`Service name: ${name}`:''}
+${text?`Terms text:\n${text.slice(0,4000)}`:'Analyse based on service name only.'}
+
+Known high-friction patterns to flag: token exhaustion, auto-renewal without clear consent, no refund policy, credits expiring, failed generations charged, cancellation requiring support contact, vague pricing, bait-and-switch free tiers.
+
+Respond ONLY in this JSON format (no markdown):
+{
+  "summary": "2-3 sentence plain English summary of what you are agreeing to",
+  "autoRenewal": "What the terms say about auto-renewal in plain English",
+  "cancellation": "What the terms say about cancellation in plain English", 
+  "refunds": "What the terms say about refunds in plain English",
+  "credits": "What the terms say about tokens/credits/expiry (or 'Not mentioned' if absent)",
+  "redFlags": ["specific alarming clause 1", "specific alarming clause 2"],
+  "verdict": "Safe" | "Be careful" | "Avoid",
+  "verdictReason": "One sentence explaining the verdict"
+}`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1500,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();
+    const raw=data.content?.find(b=>b.type==='text')?.text||'';
+    let p;try{p=JSON.parse(raw.replace(/```json|```/g,'').trim());}catch(e){result.innerHTML=`<div style="font-size:14px;color:#1a1a1a;line-height:1.7">${raw}</div>`;btn.disabled=false;btn.textContent='Decode these terms';return;}
+    const vBg=p.verdict==='Avoid'?'#fef2f2':p.verdict==='Be careful'?'#fffbeb':'#f0fdf4';
+    const vBorder=p.verdict==='Avoid'?'#fecaca':p.verdict==='Be careful'?'#fde68a':'#bbf7d0';
+    const vCol=p.verdict==='Avoid'?'#991b1b':p.verdict==='Be careful'?'#92400e':'#166534';
+    const redFlagsHtml=p.redFlags?.length?`<div style="margin-top:1rem;padding-top:1rem;border-top:1px solid #f0ede6"><div style="font-size:12px;font-weight:600;color:#dc2626;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px">Alarming clauses found</div><ul style="margin:0 0 0 16px">${p.redFlags.map(f=>`<li style="font-size:13px;color:#444;line-height:1.6;margin-bottom:4px">${f}</li>`).join('')}</ul></div>`:'';
+    result.innerHTML=`
+      <div style="background:${vBg};border:1px solid ${vBorder};border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem">
+        <div style="font-size:16px;font-weight:600;color:${vCol};margin-bottom:4px">Verdict: ${p.verdict}</div>
+        <div style="font-size:13px;color:${vCol};line-height:1.6">${p.verdictReason}</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e8e6e0;border-radius:10px;padding:1.25rem">
+        <div style="font-size:14px;color:#333;line-height:1.7;margin-bottom:1rem">${p.summary}</div>
+        ${[['Auto-renewal',p.autoRenewal],['Cancellation',p.cancellation],['Refunds',p.refunds],['Tokens / credits',p.credits]].map(([label,val])=>`
+          <div style="padding:8px 0;border-bottom:1px solid #f0ede6">
+            <div style="font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px">${label}</div>
+            <div style="font-size:13px;color:#333;line-height:1.6">${val||'Not mentioned'}</div>
+          </div>`).join('')}
+        ${redFlagsHtml}
+      </div>`;
+  }catch(e){result.innerHTML=`<div style="color:#dc2626;font-size:14px">Could not connect to AI. Please try again.</div>`;}
+  btn.disabled=false;btn.textContent='Decode these terms';
+}
+
+buildCI();
+buildAlerts();
+
+// REVIEWS
+let revRatings={overall:0,value:0,cancel:0,pricing:0,delivered:0};
+const revLabels={1:'Very poor',2:'Poor',3:'Average',4:'Good',5:'Excellent'};
+function setRevStar(n){revRatings.overall=n;const s=document.getElementById('rev-stars-overall').children;for(let i=0;i<5;i++)s[i].style.color=i<n?'#dc2626':'#d1d5db';document.getElementById('rev-star-label').textContent=revLabels[n];}
+function setSubStar(f,n){revRatings[f]=n;const s=document.getElementById('rv-'+f).children;for(let i=0;i<5;i++)s[i].style.color=i<n?'#dc2626':'#d1d5db';}
+async function submitReview(){
+  const service=document.getElementById('rev-service').value.trim();
+  const text=document.getElementById('rev-text').value.trim();
+  if(!service||!text){alert('Please fill in the service name and your experience.');return;}
+  if(!revRatings.overall){alert('Please give an overall star rating.');return;}
+  try{
+    const res=await fetch(`${SUPABASE_URL}/rest/v1/reports`,{method:'POST',headers:{'apikey':SUPABASE_KEY,'Authorization':`Bearer ${SUPABASE_KEY}`,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({service_name:service,experience:text,platform:document.getElementById('rev-platform').value,reviewer_name:document.getElementById('rev-name').value.trim()||'Anonymous seller',rating_overall:revRatings.overall,rating_value:revRatings.value||null,rating_cancel:revRatings.cancel||null,rating_pricing:revRatings.pricing||null,rating_delivered:revRatings.delivered||null,domain:''})});
+    if(res.ok){
+      liveReports.unshift({service_name:service,experience:text,reviewer_name:document.getElementById('rev-name').value.trim()||'Anonymous seller',platform:document.getElementById('rev-platform').value,rating_overall:revRatings.overall,created_at:new Date().toISOString()});
+      ['rev-service','rev-text','rev-name'].forEach(id=>document.getElementById(id).value='');
+      revRatings={overall:0,value:0,cancel:0,pricing:0,delivered:0};
+      ['rev-stars-overall','rv-value','rv-cancel','rv-pricing','rv-delivered'].forEach(id=>{const el=document.getElementById(id);if(el)Array.from(el.children).forEach(s=>s.style.color='#d1d5db');});
+      document.getElementById('rev-star-label').textContent='Tap to rate';
+      document.getElementById('rev-success').style.display='block';
+      document.getElementById('rev-error').style.display='none';
+      setTimeout(()=>document.getElementById('rev-success').style.display='none',5000);
+      renderReviews();
+    }else throw new Error();
+  }catch(e){document.getElementById('rev-error').style.display='block';}
+}
+let revFilter='all';
+function renderReviews(){
+  const reviews=revFilter==='all'?liveReports:liveReports.filter(r=>r.service_name===revFilter);
+  const services=[...new Set(liveReports.map(r=>r.service_name))];
+  const filterEl=document.getElementById('rev-filter');
+  if(filterEl){let h='<button class="cpill active" onclick="setRevFilter(&quot;all&quot;,this)">All</button>';services.forEach(s=>{h+='<button class="cpill" onclick="setRevFilter(''+s+'',this)">'+s+'</button>';});filterEl.innerHTML=h;}
+  const listEl=document.getElementById('rev-list');
+  if(!listEl)return;
+  if(!reviews.length){listEl.innerHTML='<div style="font-size:13px;font-family:Inter,sans-serif;color:#888;padding:1rem 0">No reviews yet — be the first.</div>';return;}
+  listEl.innerHTML=reviews.slice(0,20).map(r=>{
+    const ov=r.rating_overall||0;
+    const stars='★'.repeat(ov)+'☆'.repeat(5-ov);
+    const sc=ov<=2?'#dc2626':ov===3?'#d97706':'#166534';
+    const date=r.created_at?new Date(r.created_at).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):'';
+    return`<div style="background:#fff;border:1px solid #d4d0c8;border-left:3px solid ${sc};padding:1rem;margin-bottom:8px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><div><div style="font-size:14px;font-weight:500;font-family:Inter,sans-serif">${r.service_name}</div><div style="font-size:18px;color:${sc};letter-spacing:2px">${stars}</div></div><div style="text-align:right"><div style="font-size:11px;font-family:Inter,sans-serif;color:#888">${r.reviewer_name||'Anonymous'}</div><div style="font-size:11px;color:#aaa;font-family:Inter,sans-serif">${r.platform||''} &bull; ${date}</div></div></div><p style="font-size:13px;font-family:Inter,sans-serif;color:#444;line-height:1.6;border-left:2px solid #e8e6e0;padding-left:10px;font-style:italic">"${r.experience}"</p></div>`;
+  }).join('');
+}
+function setRevFilter(f,el){revFilter=f;document.querySelectorAll('#rev-filter .cpill').forEach(p=>p.classList.remove('active'));el.classList.add('active');renderReviews();}
+
+// PWA
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('install-banner');if(b)b.style.display='flex';});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('install-banner').style.display='none';});}}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
+
+renderReviews();
+</script>
+</body>
+</html>
